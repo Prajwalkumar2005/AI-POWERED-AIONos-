@@ -95,7 +95,7 @@ Ideas, feedback, and contributions are welcome. Open an issue to start a discuss
 
 ## 📄 License
 
-MIT License (see `LICENSE`)
+MIT License
 
 ---
 
