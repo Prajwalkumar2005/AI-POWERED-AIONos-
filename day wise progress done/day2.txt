@@ -1,0 +1,107 @@
+================================================================================
+                      AI-POWERED OS — PROGRESS LOG
+================================================================================
+Author     : Prajwalkumar Methe
+Repository : https://github.com/Prajwalkumar2005/ai-powered-os
+Status     : Day 1 & Day 2 Completed Successfully (100% Passing CI/CD)
+================================================================================
+
+--------------------------------------------------------------------------------
+[DAY 1] FOUNDATION, REPO SETUP & HARDWARE PULSE
+--------------------------------------------------------------------------------
+1. Python & Git Setup:
+   - Python 3.12 verified.
+   - Initialized Git repository and linked to GitHub remote 'origin'.
+   - Renamed default branch from 'master' to 'main' for modern GitHub standards.
+
+2. Isolated Environment (venv):
+   - Created isolated virtual environment using `python -m venv venv`.
+   - Activated via `.\venv\Scripts\Activate.ps1`.
+   - Purpose: Keep dependencies isolated from global system libraries.
+
+3. Project Architecture & Folders:
+   - `core/`  : The brain of the OS (AI, hardware monitoring, backups, memory).
+   - `db/`    : Local database storage.
+   - `tests/` : Automated test suites.
+   - `docs/`  : Product Requirements Document (PRD) & Architecture specs.
+
+4. Security & Cleanup (.gitignore):
+   - Configured `.gitignore` to prevent committing `venv/`, `__pycache__/`,
+     `*.db`, `.env`, and secret credential files.
+
+5. First Working Hardware Line:
+   - Installed `psutil`.
+   - Built `main.py` to interface with hardware:
+     "AI-OS v0.0.1 is alive!" -> Read 15.7 GB RAM & 74.2% usage.
+   - Successfully committed and pushed Day 1 to GitHub.
+
+
+--------------------------------------------------------------------------------
+[DOCUMENTATION] SYSTEM DESIGN & ARCHITECTURE
+--------------------------------------------------------------------------------
+- Created `docs/` folder containing 8 architectural markdown specifications:
+  * 00-PRD.md                     : Product Requirements Document
+  * 01-architecture.md            : System design and modules
+  * 02-tech-stack-and-decisions.md: Technology trade-offs and rationale
+  * 03-security-and-permissions.md: Least-privilege and safety rules
+  * 04-engineering-practices.md   : Clean code and Git workflows
+  * 05-testing-and-qa.md          : Test pyramid and quality assurance
+  * 06-roadmap-and-milestones.md  : 30-day project roadmap
+  * README.md                     : Documentation overview
+- Committed and pushed to GitHub with standard LF/CRLF handling.
+
+
+--------------------------------------------------------------------------------
+[DAY 2] DEV TOOLS, CODE QUALITY, AUTOMATED TESTS & CI/CD
+--------------------------------------------------------------------------------
+1. Separated Dependencies:
+   - `requirements.txt`    : Production runtime dependencies (`psutil`).
+   - `requirements-dev.txt`: Developer tools (`ruff`, `pytest`, `pytest-cov`, `pre-commit`).
+   - Used `-r requirements.txt` inside `requirements-dev.txt` for clean chaining.
+
+2. Modern Central Configuration (pyproject.toml):
+   - Adopted modern Python standard `pyproject.toml` instead of legacy configs.
+   - Configured Ruff: line length 100, target Python 3.12, strict lint rules (E, F, I, UP, B).
+   - Configured Pytest: test discovery rooted in `tests/`.
+
+3. Automated Linting & Formatting (Ruff):
+   - Executed `ruff check . --fix` for instantaneous static analysis and auto-fixing.
+   - Executed `ruff format .` for consistent, industry-standard code styling.
+
+4. First Automated Smoke Test (Pytest):
+   - Created `tests/test_smoke.py`.
+   - Verified that `psutil.virtual_memory().total > 0`.
+   - Result: 1 passed in 0.04s.
+
+5. Cross-Platform Core Upgrade (main.py):
+   - Replaced hardcoded OS paths with `from pathlib import Path` and `Path.home().anchor`.
+   - Made the codebase 100% portable across Windows, macOS, and Linux.
+   - Added real-time disk storage monitoring (Total Disk GB & Used Disk %).
+
+6. Autonomous Cloud CI Pipeline (GitHub Actions):
+   - Created `.github/workflows/ci.yml`.
+   - Configured Ubuntu Linux cloud runner to trigger on every `push` and `pull_request`.
+   - Automation steps: Checkout -> Setup Python 3.12 -> Install dev dependencies -> Ruff lint check -> Pytest suite.
+
+7. Live Debugging & Fix:
+   - Diagnosed CI failure caused by empty `requirements.txt` on a clean Linux container.
+   - Added `psutil` to `requirements.txt`, committed, and pushed.
+   - Validated cloud runner green checkmark (Passing CI).
+
+
+--------------------------------------------------------------------------------
+[TOOLS & TECH STACK CHEATSHEET]
+--------------------------------------------------------------------------------
+* Python 3.12      : Core language for AI-OS.
+* Git & GitHub     : Version control, branch tracking, and remote code hosting.
+* venv (.ps1)      : Isolated PowerShell virtual environment.
+* psutil           : Hardware monitoring (RAM, CPU, Disk, Battery).
+* pathlib          : Universal cross-platform path handling.
+* ruff             : Ultra-fast Rust-based linter and code formatter.
+* pytest           : Unit testing framework for automated test verification.
+* pyproject.toml   : Single source of truth for tool configurations.
+* GitHub Actions   : Cloud CI/CD pipeline for autonomous automated testing.
+
+================================================================================
+End of Log — Ready for Day 3!
+================================================================================
