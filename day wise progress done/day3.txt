@@ -1,0 +1,123 @@
+================================================================================
+                      AI-POWERED OS — DAY 3 PROGRESS LOG
+================================================================================
+Author     : Prajwalkumar Methe
+Repository : https://github.com/Prajwalkumar2005/ai-powered-os
+Status     : Day 3 Complete (3/3 Tests Passing | Clean CI Pipeline)
+Date       : 22-November-2026
+================================================================================
+
+--------------------------------------------------------------------------------
+[DAY 3 GOAL & OBJECTIVE]
+--------------------------------------------------------------------------------
+Aaj ka main objective tha AI-Powered OS ka pehla ASLI engine banana:
+"Ek aisi automated engine jo kisi bhi folder ko recursively scan kare aur 90 din
+se purani files ko dhoondh kar unka size aur freed-up space calculate kare."
+Yeh feature hamare future Smart Backup aur Cloud Archiver ka core engine hai.
+
+
+--------------------------------------------------------------------------------
+[PART 1: KYA KIYA, KAISE KIYA, AUR KYU KIYA?]
+--------------------------------------------------------------------------------
+
+1. Step 1: Python ke 6 Core Concepts (playground/day3_basics.py)
+   - Kya kiya: Variables, f-strings, Lists, Dictionaries, Loops, If/Else, aur Functions practice kiye.
+   - Kaise kiya: `playground/day3_basics.py` banayi aur terminal se run kiya.
+   - Kyu kiya:
+     * Lists     : Saare scanned folders ki list rakhne ke liye.
+     * Dicts     : Ek file ki details (name, size_mb, archived status) rakhne ke liye.
+     * Loop      : Ek-ek karke saari files par ghoomne ke liye.
+     * If/Else   : Filter karne ke liye ki file 90 din se purani hai ya nahi.
+     * Function  : Reusable logic (jaise bytes to MB conversion).
+
+2. Step 2: Cross-Platform File Paths (playground/day3_pathlib.py)
+   - Kya kiya: Python ki modern `pathlib` library seekhi.
+   - Kaise kiya: `Path.home()`, `Path.cwd()`, aur `/` operator use kiya.
+   - Kyu kiya:
+     Windows par paths `C:\...` hote hain aur Linux/Mac par `/home/...`.
+     Path strings hardcode karne se code doosre OS par crash ho jata hai.
+     `pathlib` paths ko string nahi balki smart object banata hai jo har OS par
+     bina crash hue automatically chal jata hai.
+   - File Anatomy attributes: `.name` (file.ext), `.stem` (file), `.suffix` (.ext),
+     `.parent` (folder), `.is_file()`, `.is_dir()`.
+
+3. Step 3: File Age Calculation (playground/day3_fileinfo.py)
+   - Kya kiya: File ki aakhri interaction date aur exact age in days calculate ki.
+   - Kaise kiya: `stat = path.stat()`, `stat.st_mtime` (modified time), `stat.st_atime` (access time).
+   - Kyu kiya:
+     Formula: age_days = (time.time() - last_used) / 86400
+     (1 din = 24 * 60 * 60 = 86400 seconds).
+   - Windows Safe Rule: Windows aksar battery bachane ke liye `st_atime` update nahi karta.
+     Isliye humne `max(stat.st_atime, stat.st_mtime)` use kiya. Whichever is newer
+     will be respected, ensuring 0% risk of accidentally archiving recently touched files.
+
+4. Step 4: Dummy Sandbox Environment (playground/make_sandbox.py)
+   - Kya kiya: `sandbox/` folder banaya aur usme 5 fake dummy files banayi.
+   - Kaise kiya: `os.utime(path, (ts, ts))` use karke files ko past (200d, 400d, 120d, 20d, 3d) mein time-travel karwaya.
+   - Kyu kiya (Safety First): Real Desktop/Downloads files pe test karna dangerous hota hai.
+     Sandbox ek safe katora hai jahan software crash bhi ho toh 0% data loss ka risk hota hai.
+     `.gitignore` mein `sandbox/` add kiya taaki dummy files GitHub pe na jayein.
+
+5. Step 5: Core Production Code (core/fileutils.py & playground/show_old_files.py)
+   - Kya kiya: AI-OS ka pehla permanent module `core/fileutils.py` likha.
+   - Key Functions:
+     * `age_in_days(path: Path) -> float`: Returns file age based on max(atime, mtime).
+     * `find_old_files(folder: Path, days: int) -> list[Path]`: Recursively scans (`rglob("*")`).
+     * `format_size(size_bytes: int) -> str`: Formats bytes to readable MB strings.
+   - Kyu try/except OSError: Real computers mein kuch files Windows lock karke rakhta hai.
+     `try / except OSError: continue` ensure karta hai ki locked files par script crash
+     na ho, balki unhe skip karke scan chalu rakhe.
+   - Verification: `python -m playground.show_old_files` ran successfully and correctly
+     detected the old files while ignoring new files (resume.docx, code.py)!
+
+6. Step 6: Automated Testing with Fixtures (tests/test_fileutils.py)
+   - Kya kiya: Unit tests likhe aur `pyproject.toml` mein `pythonpath = ["."]` configure kiya.
+   - Kaise kiya: Pytest ka `tmp_path` fixture use kiya.
+   - Kyu kiya:
+     `tmp_path` pytest ka built-in temporary directory generator hai.
+     Yeh test ke dauran ek temporary folder banata hai aur test khatam hote hi
+     use destroy kar deta hai. Isse unit tests 100% isolated aur repeatable rehte hain.
+   - Result: 3 passed in 0.15s (1 smoke test + 2 fileutils tests).
+
+7. Step 7: Linting, Formatting & CI Sync
+   - Executed `ruff check . --fix` and `ruff format .`.
+   - Verified all 3 tests pass locally with `pytest`.
+   - Pushed cleanly to GitHub to trigger automated GitHub Actions CI workflow.
+
+
+--------------------------------------------------------------------------------
+[PART 2: KYA-KYA USE KIYA AUR KISLIYE KIYA? (TOOLS CHEATSHEET)]
+--------------------------------------------------------------------------------
+1. `pathlib.Path` : Universal cross-platform path handling (avoiding slash errors).
+2. `path.stat()`  : File ka birth certificate (size, modification time, access time).
+3. `os.utime()`   : File ke access aur modified timestamps artificially set karne ke liye.
+4. `rglob("*")`   : Recursive scanning (folders ke andar ke saare subfolders scan karna).
+5. `try/except`   : Locked/permission-denied files par script ko crash hone se bachana.
+6. `tmp_path`     : Pytest fixture jo zero side-effect temporary folders deta hai.
+7. `ruff`         : Ultra-fast code linter and formatter.
+8. `pytest`       : Automated test runner.
+9. `GitHub Actions`: Cloud Ubuntu runner for continuous integration (CI).
+
+
+--------------------------------------------------------------------------------
+[PART 3: SELF-CHECK / INTERVIEW QUESTIONS & ANSWERS]
+--------------------------------------------------------------------------------
+Q1: `st_atime` aur `st_mtime` mein kya fark hai, aur humne `max()` kyu liya?
+Ans: `st_atime` = Last Access/Read time; `st_mtime` = Last Modified/Saved time.
+     Windows aksar `st_atime` update nahi karta. `max()` lene se jo bhi time sabse
+     naya hoga wahi consider hoga. Agar file kal bhi read ya write hui hai, toh wo
+     kabhi galti se purani nahi mani jayegi.
+
+Q2: Test mein `tmp_path` kyu use kiya, asli folder kyu nahi?
+Ans: Asli folders test mein use karne se test unreliable ho jata hai (files delete
+     ho sakti hain ya permissions ka issue aa sakta hai). `tmp_path` har test ke liye
+     fresh isolated temporary folder banata hai aur khud delete kar deta hai.
+
+Q3: `try/except OSError` kyu zaroori hai?
+Ans: Operating system ke andar kuch files doosre apps (jaise antivirus, system processes)
+     ke zariye locked hoti hain. Agar unhe read karne par `try/except` na ho, toh
+     poora scan crash ho jayega. `try/except` unhe safely skip karke aage badhata hai.
+
+================================================================================
+End of Day 3 Log — Foundation Engine Built Successfully! 🚀
+================================================================================
