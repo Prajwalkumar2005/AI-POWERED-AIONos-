@@ -1,4 +1,4 @@
-# AION WEBSITE
+# AION-WEBSITE
 
 The launch website for **AionOS**: "Intelligence that's always on." It's a one-page site with a waitlist,
 built to the AionOS brand guidelines (`design-reference/brand/AionOS-Brand-Guidelines.pdf`).
@@ -46,7 +46,7 @@ Without any keys the whole site works. The waitlist form tells visitors it isn't
 
 ## Deploy (Vercel)
 
-1. Push the repo to GitHub and import it in Vercel. Set **Root Directory** to `AION WEBSITE`.
+1. Push the repo to GitHub and import it in Vercel. Set **Root Directory** to `AION-WEBSITE`.
 2. Add the same environment variables in Vercel → Settings → Environment Variables.
 3. Set `NEXT_PUBLIC_SITE_URL` to the real domain once it's connected.
 
