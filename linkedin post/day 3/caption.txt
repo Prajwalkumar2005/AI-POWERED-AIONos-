@@ -1,0 +1,13 @@
+Day 3 of Building an Open-Source AI-Powered OS 🚀
+
+Today I built the first core module (`core/fileutils.py`) that safely scans directories and detects files untouched for 90+ days:
+• Cross-platform file handling with `pathlib`
+• Safe age checks using `max(st_atime, st_mtime)` + `OSError` guards
+• Tested inside an isolated dummy sandbox & `pytest` (`tmp_path`) — zero risk to real files
+
+📌 Quick note: To avoid cluttering your feed with daily micro-updates, I'll be pausing daily posts and sharing updates whenever I ship major milestones!
+
+Stay tuned for the next big release. 👇
+🔗 https://github.com/Prajwalkumar2005/ai-powered-os
+
+#BuildInPublic #Python #OpenSource #AIOS #SoftwareEngineering

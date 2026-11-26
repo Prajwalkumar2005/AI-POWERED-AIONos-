@@ -1,0 +1,27 @@
+Day 2 of Building an Open-Source AI-Powered OS from Scratch 🚀
+
+Today wasn't about writing flashy features—it was about building an industry-grade engineering foundation before scaling up.
+
+Here's what I shipped on Day 2:
+
+✅ Separated Dev & Runtime Dependencies
+Created `requirements-dev.txt` (ruff, pytest, pytest-cov, pre-commit) while keeping `requirements.txt` clean for end users.
+
+✅ Centralized Tooling Config (`pyproject.toml`)
+Configured Ruff (line-length 100, Python 3.12, lint rules E/F/I/UP/B) and Pytest in a single modern config file.
+
+✅ Automated Code Quality & Smoke Testing
+Integrated `ruff` for instant linting/formatting and wrote my first automated hardware smoke test using `pytest` (`test_psutil_reports_ram` — 100% passing).
+
+✅ Cross-Platform System Monitoring (`main.py`)
+Refactored `main.py` with `pathlib.Path.home().anchor` so disk & RAM checks work seamlessly across Windows, Linux, and macOS without hardcoded paths.
+
+✅ GitHub Actions CI/CD Pipeline (`.github/workflows/ci.yml`)
+Set up an automated Ubuntu cloud runner to run `ruff check .` and `pytest` on every push and pull request.
+Bonus real-world debugging moment: My first CI run failed in 16s because `psutil` was missing from `requirements.txt`—caught it via CI logs, fixed it, pushed, and got that sweet green checkmark! ✅
+
+Building in public keeps me accountable. On to Day 3!
+
+🔗 Repo: https://github.com/Prajwalkumar2005/ai-powered-os
+
+#BuildInPublic #Python #OpenSource #DevOps #CICD #GitHubActions #SoftwareEngineering #AIOS #100DaysOfCode

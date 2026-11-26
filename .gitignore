@@ -7,3 +7,6 @@ credentials.json
 token.json
 sandbox/
 .env
+
+# generated export pack (kept locally)
+PROJECT PDF/
