@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AionOS Brand Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow reading column of numbered sections; specimens sit in fixed-colour panels (black, white, lime) so the brand shows the same in both themes. */
+:root{
+  --bg:#FAFAFA; --surface:#FFFFFF; --surface-2:#F1F1F3; --line:#E4E4E7;
+  --text:#0A0A0A; --muted:#52525B;
+  --lime:#C6F432; --accent-ink:#4D6B00; --ink:#0A0A0A; --paper:#FAFAFA; --grey:#6B7280;
+  --ok:#047857; --warn:#B45309; --bad:#B91C1C; --info:#1D4ED8;
+  --display:"Sora","Segoe UI",system-ui,sans-serif;
+  --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0A0A0A; --surface:#141414; --surface-2:#1C1C1C; --line:#2A2A2A;
+    --text:#FAFAFA; --muted:#A1A1AA; --accent-ink:#C6F432;
+    --ok:#34D399; --warn:#FBBF24; --bad:#F87171; --info:#60A5FA;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0A0A0A; --surface:#141414; --surface-2:#1C1C1C; --line:#2A2A2A;
+  --text:#FAFAFA; --muted:#A1A1AA; --accent-ink:#C6F432;
+  --ok:#34D399; --warn:#FBBF24; --bad:#F87171; --info:#60A5FA;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.15;font-weight:600;letter-spacing:-.01em}
+h3{font-size:18px;line-height:1.3;font-weight:600}
+p{margin:0;max-width:65ch}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+
+header.top{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+header.top .logo{width:min(340px,70%);height:auto;display:block;margin-bottom:28px;color:var(--text)}
+header.top p{font-size:18px;color:var(--muted);margin-top:14px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+nav.toc a{font-family:var(--mono);font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted)}
+nav.toc a:hover{color:var(--text);border-color:var(--text)}
+
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card p{color:var(--muted);font-size:15px}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* fixed-colour specimen panels */
+.panel{border-radius:var(--r);padding:28px;display:flex;align-items:center;justify-content:center;min-height:160px;border:1px solid var(--line);min-width:0}
+.on-dark{background:#0A0A0A;color:#FAFAFA;border-color:#2A2A2A}
+.on-light{background:#FAFAFA;color:#0A0A0A;border-color:#E4E4E7}
+.on-lime{background:#C6F432;color:#0A0A0A;border-color:#C6F432;--pill:#0A0A0A;--knob:#C6F432}
+.mono-dark{--pill:#FAFAFA;--knob:#0A0A0A}
+.mono-light{--pill:#0A0A0A;--knob:#FAFAFA}
+.panel svg{max-width:100%;height:auto}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figcaption{font-size:14px;color:var(--muted)}
+figcaption b{color:var(--text);font-weight:600}
+
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pairs div{background:var(--surface);padding:12px 16px;font-size:15px}
+.pairs div:nth-child(odd){font-weight:600}
+.pairs div:nth-child(even){color:var(--muted)}
+
+.sizes{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.sizes figure{align-items:center}
+.dont .panel{min-height:120px}
+.dont figcaption::before{content:"✕ ";color:var(--bad);font-weight:700}
+
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;min-width:640px;background:var(--surface);font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td code,.code{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);vertical-align:middle;margin-right:10px}
+.pass{color:var(--ok);font-weight:600}
+.fail{color:var(--bad);font-weight:600}
+
+.ratio{display:flex;height:56px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);font-family:var(--mono);font-size:12px}
+.ratio span{display:flex;align-items:center;padding:0 12px}
+
+.spec{display:grid;grid-template-columns:140px 1fr;gap:6px 20px;align-items:baseline;border-top:1px solid var(--line);padding:14px 0}
+.spec:first-child{border-top:0}
+@media (max-width:560px){.spec{grid-template-columns:1fr}}
+
+.do,.dontv{border-left:3px solid var(--ok);padding:4px 0 4px 14px;font-size:15px}
+.dontv{border-left-color:var(--bad);color:var(--muted)}
+.vrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.vrow:first-of-type{border-top:0}
+@media (max-width:560px){.vrow{grid-template-columns:1fr}}
+
+/* application mockups scale with their own width */
+.mock{container-type:inline-size;border-radius:var(--r);overflow:hidden;border:1px solid #2A2A2A;background:#0A0A0A;color:#FAFAFA}
+.mock .in{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:6cqw}
+.post{aspect-ratio:1200/627}
+.post .big{font-family:var(--display);font-weight:700;font-size:6.4cqw;line-height:1.08;letter-spacing:-.02em}
+.post .big em{font-style:normal;color:#C6F432}
+.post .foot{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:1.9cqw;color:#A1A1AA}
+.post svg{width:17cqw;height:auto}
+.banner{aspect-ratio:1584/396}
+.banner .in{flex-direction:row;align-items:center;padding:4cqw 6cqw}
+.banner svg{width:20cqw;height:auto}
+.banner .t{font-family:var(--display);font-weight:600;font-size:3cqw;text-align:right;line-height:1.2}
+.banner .t small{display:block;font-family:var(--mono);font-weight:400;font-size:1.5cqw;color:#C6F432;margin-top:.6cqw}
+.readme{padding:28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.readme svg{width:200px;max-width:70%;height:auto}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:11px;border:1px solid #2A2A2A;border-radius:6px;padding:3px 8px;color:#A1A1AA}
+.badge b{color:#C6F432;font-weight:500}
+.tray{background:#141414;border:1px solid #2A2A2A;border-radius:16px;padding:16px;display:flex;gap:14px;max-width:400px;color:#FAFAFA;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.tray svg{flex:none;width:40px;height:40px}
+.tray .tt{font-weight:700;font-size:14px}
+.tray .tb{font-size:14px;color:#A1A1AA;margin-top:2px}
+.tray .ta{display:flex;gap:8px;margin-top:12px}
+.btn{font-family:var(--body);font-weight:700;font-size:13px;border-radius:999px;padding:7px 14px;border:1px solid #2A2A2A;background:transparent;color:#FAFAFA}
+.btn.p{background:#C6F432;border-color:#C6F432;color:#0A0A0A}
+
+pre{margin:0;background:#0A0A0A;color:#FAFAFA;border:1px solid #2A2A2A;border-radius:var(--r);padding:20px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.7}
+.copy{align-self:flex-start;font-family:var(--body);font-weight:700;font-size:14px;background:var(--lime);color:#0A0A0A;border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
+footer{padding:32px 0 56px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="aion" viewBox="0 0 280 54">
+      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 47 22 7l15 40M12 34h20"/><path d="M51 7v40"/><path d="M149 47V7l30 40V7"/>
+      </g><mask id="osm5"><rect x="192" y="3.5" width="82" height="47" rx="9" fill="#fff"/><g fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="220" cy="27" r="12.7"/><path d="M257.9 17.45C255.4 13 243.9 12.4 243.3 19.4C242.6 26.4 257.3 25.1 257.3 32.7C257.3 41 244.5 41 242 35.3"/></g></mask><rect x="192" y="3.5" width="82" height="47" rx="9" fill="currentColor" mask="url(#osm5)"/>
+      <rect x="64" y="3.5" width="71" height="47" rx="23.5" fill="var(--pill,#C6F432)"/>
+      <circle cx="111.5" cy="27" r="15.5" fill="var(--knob,#0A0A0A)"/>
+    </symbol>
+    <symbol id="aion-off" viewBox="0 0 280 54">
+      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 47 22 7l15 40M12 34h20"/><path d="M51 7v40"/><path d="M149 47V7l30 40V7"/>
+      </g><mask id="osm6"><rect x="192" y="3.5" width="82" height="47" rx="9" fill="#fff"/><g fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="220" cy="27" r="12.7"/><path d="M257.9 17.45C255.4 13 243.9 12.4 243.3 19.4C242.6 26.4 257.3 25.1 257.3 32.7C257.3 41 244.5 41 242 35.3"/></g></mask><rect x="192" y="3.5" width="82" height="47" rx="9" fill="currentColor" mask="url(#osm6)"/>
+      <rect x="64" y="3.5" width="71" height="47" rx="23.5" fill="#6B7280"/>
+      <circle cx="87.5" cy="27" r="15.5" fill="#0A0A0A"/>
+    </symbol>
+    <symbol id="icon" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#0A0A0A"/>
+      <rect x="9" y="19" width="46" height="26" rx="13" fill="#C6F432"/>
+      <circle cx="42" cy="32" r="8.5" fill="#0A0A0A"/>
+    </symbol>
+    <symbol id="c2" viewBox="0 0 170 54">
+      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 47 22 7l15 40M12 34h20"/><path d="M51 7v40"/><circle cx="99" cy="27" r="20"/><path d="M133 47V7l30 40V7"/>
+      </g>
+      <rect x="64" y="1" width="5" height="52" rx="2.5" fill="#C6F432"/>
+    </symbol>
+    <symbol id="c3" viewBox="0 0 218 54">
+      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M38.5 12.6A20 20 0 1 1 15.5 12.6"/>
+        <path d="M69 47 84 7l15 40M74 34h20"/><path d="M113 7v40"/><circle cx="147" cy="27" r="20"/><path d="M181 47V7l30 40V7"/>
+      </g>
+      <path d="M27 5v22" fill="none" stroke="#C6F432" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 280 54" role="img" aria-label="AIONOS logo"><use href="#aion"/></svg>
+    <span class="mono">Brand guidelines v1.0 · November 2026 · Direction: Switch</span>
+    <h1 style="margin-top:12px">Intelligence that's always on.</h1>
+    <p>How AionOS looks, sounds and shows up. AionOS is an AI layer for your computer: it frees memory and storage, and finds any file when you ask in plain words. It runs on your own device.</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#core">01 Core</a><a href="#logo">02 Logo</a><a href="#color">03 Color</a><a href="#type">04 Type</a><a href="#icons">05 Icons</a><a href="#voice">06 Voice</a><a href="#apps">07 Applications</a><a href="#tokens">08 Tokens</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section id="core"><div class="wrap">
+  <div class="head"><span class="mono">01 Brand core</span><h2>What AionOS stands for</h2></div>
+  <div class="grid g2">
+    <div class="card"><span class="mono">Mission</span><h3>Take the daily care of a computer off people's hands, without taking their data.</h3></div>
+    <div class="card"><span class="mono">Vision</span><h3>Computers that work for people, not the other way around.</h3></div>
+  </div>
+  <div class="card" style="margin-top:16px"><span class="mono">Positioning</span>
+    <p style="color:var(--text);font-size:17px;max-width:75ch">For students and professionals whose laptops are always full and slow, AionOS is an AI layer for your computer that frees memory and storage and brings back any file when you ask in plain words. Unlike cloud assistants and cleaner apps, it runs on your own device and never deletes anything without a verified backup.</p>
+  </div>
+  <h3 style="margin:32px 0 14px">Four pillars</h3>
+  <div class="grid g4">
+    <div class="card"><h3>Private by design</h3><p>The AI runs locally. Your data stays on your machine, except files you choose to back up to your own Drive.</p></div>
+    <div class="card"><h3>Safe by default</h3><p>Upload, verify, then free space. Dry run first. Zero data loss is non-negotiable.</p></div>
+    <div class="card"><h3>You set the rules</h3><p>Which folders, how many days, what schedule. AionOS follows your rules and nothing else.</p></div>
+    <div class="card"><h3>Shows its work</h3><p>AionOS says what it did and why, and every action can be undone.</p></div>
+  </div>
+  <h3 style="margin:32px 0 14px">Personality</h3>
+  <p class="muted" style="margin-bottom:14px">Calm · Precise · Honest · Helpful · Quiet</p>
+  <div class="pairs">
+    <div>Calm</div><div>not flashy</div>
+    <div>Helpful</div><div>not creepy</div>
+    <div>Precise</div><div>not technical</div>
+    <div>Confident</div><div>not hyped</div>
+    <div>Always on</div><div>never watching</div>
+  </div>
+</div></section>
+
+<section id="logo"><div class="wrap">
+  <div class="head"><span class="mono">02 Logo</span><h2>The switch that stays on</h2>
+    <p class="muted">AIONOS reads three ways: AI, ON and OS. The first O is a switch in the on position (AI that's always ON), and OS sits in a solid system block, like a screen or chip (the operating system). Only the switch is lime.</p></div>
+
+  <h3 style="margin-bottom:14px">Three concepts</h3><p class="muted" style="margin:-6px 0 14px">Concepts 2 and 3 are shown as AION only, to compare the core idea.</p>
+  <div class="grid g3">
+    <figure><div class="panel on-dark"><svg width="220" viewBox="0 0 280 54" role="img" aria-label="Concept 1, Toggle"><use href="#aion"/></svg></div>
+      <figcaption><b>1. Toggle (chosen).</b> The O is an on switch. Reads at any size, and the switch alone works as the app icon.</figcaption></figure>
+    <figure><div class="panel on-dark"><svg width="200" viewBox="0 0 170 54" role="img" aria-label="Concept 2, Cursor"><use href="#c2"/></svg></div>
+      <figcaption><b>2. Cursor.</b> A lime cursor splits AI from ON. Clever, but there is no symbol to use on its own.</figcaption></figure>
+    <figure><div class="panel on-dark"><svg width="230" viewBox="0 0 218 54" role="img" aria-label="Concept 3, Power"><use href="#c3"/></svg></div>
+      <figcaption><b>3. Power.</b> A power symbol beside the wordmark. Clear, but many products already use this mark.</figcaption></figure>
+  </div>
+
+  <h3 style="margin:36px 0 14px">Primary logo and versions</h3>
+  <div class="grid g2">
+    <figure><div class="panel on-dark"><svg width="300" viewBox="0 0 280 54" role="img" aria-label="Logo on dark"><use href="#aion"/></svg></div><figcaption><b>Primary, on dark.</b> Use this one first.</figcaption></figure>
+    <figure><div class="panel on-light"><svg width="300" viewBox="0 0 280 54" role="img" aria-label="Logo on light"><use href="#aion"/></svg></div><figcaption><b>On light.</b> Lime switch, black knob.</figcaption></figure>
+    <figure><div class="panel on-dark mono-dark"><svg width="300" viewBox="0 0 280 54" role="img" aria-label="Monochrome white"><use href="#aion"/></svg></div><figcaption><b>Monochrome white.</b> For single-colour print and stamps.</figcaption></figure>
+    <figure><div class="panel on-light mono-light"><svg width="300" viewBox="0 0 280 54" role="img" aria-label="Monochrome black"><use href="#aion"/></svg></div><figcaption><b>Monochrome black.</b></figcaption></figure>
+    <figure><div class="panel on-lime"><svg width="300" viewBox="0 0 280 54" role="img" aria-label="Logo on lime"><use href="#aion"/></svg></div><figcaption><b>On lime.</b> The switch turns black.</figcaption></figure>
+    <figure><div class="panel on-dark" style="flex-direction:column;gap:10px"><svg width="240" viewBox="0 0 280 54" role="img" aria-label="Logo with company line"><use href="#aion"/></svg><span style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:#A1A1AA">BY [YOUR COMPANY]</span></div><figcaption><b>With company name.</b> Reserved slot for the company line, set in IBM Plex Mono capitals.</figcaption></figure>
+  </div>
+
+  <h3 style="margin:36px 0 14px">Icon</h3>
+  <div class="panel on-light" style="justify-content:flex-start">
+    <div class="sizes">
+      <figure><svg width="128" height="128" role="img" aria-label="App icon"><use href="#icon"/></svg><figcaption>512 (shown at 128)</figcaption></figure>
+      <figure><svg width="64" height="64" aria-hidden="true"><use href="#icon"/></svg><figcaption>64</figcaption></figure>
+      <figure><svg width="32" height="32" aria-hidden="true"><use href="#icon"/></svg><figcaption>32</figcaption></figure>
+      <figure><svg width="16" height="16" aria-hidden="true"><use href="#icon"/></svg><figcaption>16</figcaption></figure>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:10px">Use the icon for the app, the system tray, the favicon and social avatars.</p>
+
+  <h3 style="margin:36px 0 14px">Rules</h3>
+  <div class="grid g2">
+    <div class="card"><h3>Clear space</h3><p>Keep empty space equal to the knob's diameter on all four sides. Nothing else enters it.</p></div>
+    <div class="card"><h3>Minimum size</h3><p>Wordmark: 72 px wide on screen, 20 mm in print. Icon: 16 px. Below 72 px, use the icon alone.</p></div>
+  </div>
+  <div class="grid g4 dont" style="margin-top:16px">
+    <figure><div class="panel on-dark"><svg width="150" viewBox="0 0 280 54" aria-hidden="true"><use href="#aion-off"/></svg></div><figcaption>Don't turn the switch off.</figcaption></figure>
+    <figure><div class="panel on-dark" style="--pill:#F87171"><svg width="150" viewBox="0 0 280 54" aria-hidden="true"><use href="#aion"/></svg></div><figcaption>Don't recolour the switch.</figcaption></figure>
+    <figure><div class="panel on-dark"><svg width="150" viewBox="0 0 280 54" aria-hidden="true" style="transform:scaleX(1.25) scaleY(.7)"><use href="#aion"/></svg></div><figcaption>Don't stretch or squash.</figcaption></figure>
+    <figure><div class="panel on-dark"><svg width="150" viewBox="0 0 280 54" aria-hidden="true" style="transform:rotate(-12deg)"><use href="#aion"/></svg></div><figcaption>Don't tilt or rotate.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="color"><div class="wrap">
+  <div class="head"><span class="mono">03 Color</span><h2>Black, white and one switch of lime</h2>
+    <p class="muted">Lime means "on". Use it for one thing per screen: the active state, the main button, the number that matters.</p></div>
+
+  <div class="ratio" aria-label="Usage ratio: 60 percent black, 30 percent white and grey, 10 percent lime">
+    <span style="flex:60;background:#0A0A0A;color:#FAFAFA">60% Black</span>
+    <span style="flex:30;background:#FAFAFA;color:#0A0A0A">30% White + grey</span>
+    <span style="flex:10;background:#C6F432;color:#0A0A0A">10%</span>
+  </div>
+  <p class="muted" style="margin:10px 0 24px">Dark is the default. In light mode, black and white swap places and lime stays at 10%.</p>
+
+  <div class="scroll"><table>
+    <thead><tr><th>Color</th><th>Role</th><th>HEX</th><th>RGB</th><th>HSL</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:#0A0A0A"></span>Black</td><td>Primary. Backgrounds, text on light</td><td><code>#0A0A0A</code></td><td><code>10, 10, 10</code></td><td><code>0, 0%, 4%</code></td></tr>
+      <tr><td><span class="sw" style="background:#FAFAFA"></span>White</td><td>Secondary. Text on dark, light backgrounds</td><td><code>#FAFAFA</code></td><td><code>250, 250, 250</code></td><td><code>0, 0%, 98%</code></td></tr>
+      <tr><td><span class="sw" style="background:#C6F432"></span>Lime</td><td>Accent. The "on" state, main buttons</td><td><code>#C6F432</code></td><td><code>198, 244, 50</code></td><td><code>74, 90%, 58%</code></td></tr>
+      <tr><td><span class="sw" style="background:#4D6B00"></span>Lime ink</td><td>Accent text and links on light backgrounds</td><td><code>#4D6B00</code></td><td><code>77, 107, 0</code></td><td><code>77, 100%, 21%</code></td></tr>
+      <tr><td><span class="sw" style="background:#6B7280"></span>Grey</td><td>Secondary text on light, disabled states</td><td><code>#6B7280</code></td><td><code>107, 114, 128</code></td><td><code>220, 9%, 46%</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin:32px 0 14px">Neutrals</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Token</th><th>Dark mode</th><th>Light mode</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>bg</code></td><td><span class="sw" style="background:#0A0A0A"></span><code>#0A0A0A</code></td><td><span class="sw" style="background:#FAFAFA"></span><code>#FAFAFA</code></td><td>Page background</td></tr>
+      <tr><td><code>surface</code></td><td><span class="sw" style="background:#141414"></span><code>#141414</code></td><td><span class="sw" style="background:#FFFFFF"></span><code>#FFFFFF</code></td><td>Cards, panels</td></tr>
+      <tr><td><code>surface-2</code></td><td><span class="sw" style="background:#1C1C1C"></span><code>#1C1C1C</code></td><td><span class="sw" style="background:#F1F1F3"></span><code>#F1F1F3</code></td><td>Inputs, hover</td></tr>
+      <tr><td><code>line</code></td><td><span class="sw" style="background:#2A2A2A"></span><code>#2A2A2A</code></td><td><span class="sw" style="background:#E4E4E7"></span><code>#E4E4E7</code></td><td>Borders, dividers</td></tr>
+      <tr><td><code>text</code></td><td><span class="sw" style="background:#FAFAFA"></span><code>#FAFAFA</code></td><td><span class="sw" style="background:#0A0A0A"></span><code>#0A0A0A</code></td><td>Main text</td></tr>
+      <tr><td><code>muted</code></td><td><span class="sw" style="background:#A1A1AA"></span><code>#A1A1AA</code></td><td><span class="sw" style="background:#52525B"></span><code>#52525B</code></td><td>Secondary text</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin:32px 0 14px">Semantic colors</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Meaning</th><th>Dark mode</th><th>Light mode</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Success</td><td><span class="sw" style="background:#34D399"></span><code>#34D399</code></td><td><span class="sw" style="background:#047857"></span><code>#047857</code></td><td>Backup verified</td></tr>
+      <tr><td>Warning</td><td><span class="sw" style="background:#FBBF24"></span><code>#FBBF24</code></td><td><span class="sw" style="background:#B45309"></span><code>#B45309</code></td><td>Disk almost full</td></tr>
+      <tr><td>Danger</td><td><span class="sw" style="background:#F87171"></span><code>#F87171</code></td><td><span class="sw" style="background:#B91C1C"></span><code>#B91C1C</code></td><td>Upload failed</td></tr>
+      <tr><td>Info</td><td><span class="sw" style="background:#60A5FA"></span><code>#60A5FA</code></td><td><span class="sw" style="background:#1D4ED8"></span><code>#1D4ED8</code></td><td>Dry run notice</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="margin-top:10px">Lime is never used for success. Lime means "on"; green means "it worked". All eight semantic colors pass WCAG AA for text on their mode's background.</p>
+
+  <h3 style="margin:32px 0 14px">Contrast checks (WCAG AA needs 4.5:1 for body text)</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Text</th><th>Background</th><th>Ratio</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>White <code>#FAFAFA</code></td><td>Black <code>#0A0A0A</code></td><td><code>19.0 : 1</code></td><td class="pass">Pass</td></tr>
+      <tr><td>Lime <code>#C6F432</code></td><td>Black <code>#0A0A0A</code></td><td><code>15.4 : 1</code></td><td class="pass">Pass</td></tr>
+      <tr><td>Black <code>#0A0A0A</code></td><td>Lime <code>#C6F432</code></td><td><code>15.4 : 1</code></td><td class="pass">Pass</td></tr>
+      <tr><td>Muted <code>#A1A1AA</code></td><td>Black <code>#0A0A0A</code></td><td><code>7.7 : 1</code></td><td class="pass">Pass</td></tr>
+      <tr><td>Muted <code>#52525B</code></td><td>White <code>#FAFAFA</code></td><td><code>7.4 : 1</code></td><td class="pass">Pass</td></tr>
+      <tr><td>Lime ink <code>#4D6B00</code></td><td>White <code>#FAFAFA</code></td><td><code>5.9 : 1</code></td><td class="pass">Pass</td></tr>
+      <tr><td>Grey <code>#6B7280</code></td><td>White <code>#FAFAFA</code></td><td><code>4.6 : 1</code></td><td class="pass">Pass</td></tr>
+      <tr><td>Grey <code>#6B7280</code></td><td>Black <code>#0A0A0A</code></td><td><code>4.1 : 1</code></td><td class="fail">Large text only</td></tr>
+      <tr><td>Lime <code>#C6F432</code></td><td>White <code>#FAFAFA</code></td><td><code>1.2 : 1</code></td><td class="fail">Fail. Use lime ink</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="type"><div class="wrap">
+  <div class="head"><span class="mono">04 Typography</span><h2>Three free Google Fonts</h2></div>
+  <div class="grid g3">
+    <div class="card"><span class="mono">Headings</span><div style="font-family:var(--display);font-weight:700;font-size:40px;line-height:1.1">Sora</div><p>Geometric and wide, with round shapes that echo the switch in the logo. Weights 600 and 700.</p></div>
+    <div class="card"><span class="mono">Body</span><div style="font-family:var(--body);font-weight:600;font-size:40px;line-height:1.1">Manrope</div><p>Shares Sora's geometry but is narrower and calmer, so long text stays easy to read. Weights 400 to 700.</p></div>
+    <div class="card"><span class="mono">Stats and code</span><div style="font-family:var(--mono);font-weight:500;font-size:34px;line-height:1.2">Plex Mono</div><p>IBM Plex Mono. For numbers, file names, labels and code. It signals "this is real system data".</p></div>
+  </div>
+  <div class="card" style="margin-top:16px;gap:0">
+    <div class="spec"><span class="mono">H1 · 56/60 · Sora 700</span><div style="font-family:var(--display);font-weight:700;font-size:clamp(32px,6vw,56px);line-height:1.07;letter-spacing:-.02em">Always on. Never sharing.</div></div>
+    <div class="spec"><span class="mono">H2 · 36/42 · Sora 600</span><div style="font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,36px);line-height:1.17">Your computer, taken care of.</div></div>
+    <div class="spec"><span class="mono">H3 · 24/30 · Sora 600</span><div style="font-family:var(--display);font-weight:600;font-size:24px;line-height:1.25">Ask for a file in plain words.</div></div>
+    <div class="spec"><span class="mono">Body L · 18/29 · Manrope 400</span><div style="font-size:18px;line-height:1.6">AionOS moves files you have not opened in months to your own Drive, and checks every upload before it frees any space.</div></div>
+    <div class="spec"><span class="mono">Body · 16/26 · Manrope 400</span><div>You choose which folders AionOS may touch and after how many days.</div></div>
+    <div class="spec"><span class="mono">Small · 14/21 · Manrope 500</span><div style="font-size:14px;line-height:1.5;font-weight:500">Nothing is deleted until the backup is verified.</div></div>
+    <div class="spec"><span class="mono">Label · 12/17 · Plex Mono 500</span><div class="mono" style="color:var(--text)">Early development · v0.0.1</div></div>
+  </div>
+</div></section>
+
+<section id="icons"><div class="wrap">
+  <div class="head"><span class="mono">05 Iconography and imagery</span><h2>Plain shapes, real screens</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>Icons</h3><p>Outline icons on a 24 px grid, 1.75 px stroke, round ends and corners. One colour only. Lucide (free, open source) matches this and is the default set.</p></div>
+    <div class="card"><h3>Graphics</h3><p>Built from the logo's parts: pills, circles and straight lines. Flat fills, no gradients, no glows, no 3D. No robots, brains or circuit lines.</p></div>
+    <div class="card"><h3>Screenshots</h3><p>Show the real product on a dark surface, with real file names and numbers set in Plex Mono. One lime element per screen. Never mock up features that do not exist yet.</p></div>
+  </div>
+</div></section>
+
+<section id="voice"><div class="wrap">
+  <div class="head"><span class="mono">06 Voice and tone</span><h2>Say what happened, in plain words</h2>
+    <p class="muted">AionOS speaks like a careful colleague: short sentences, real numbers, no hype. It always says what it did, and what it did not touch.</p></div>
+  <div class="card" style="gap:0">
+    <div class="vrow"><span class="mono">Write this</span><span class="mono">Not this</span></div>
+    <div class="vrow"><div class="do">Moved 214 files to your Drive. 3.2 GB is free again.</div><div class="dontv">Boom! Your PC is now supercharged!</div></div>
+    <div class="vrow"><div class="do">Nothing is deleted until the backup is verified.</div><div class="dontv">Trust us, your files are totally safe.</div></div>
+    <div class="vrow"><div class="do">What is this file about?</div><div class="dontv">Please provide a metadata description for the archival index.</div></div>
+    <div class="vrow"><div class="do">I couldn't reach Google Drive. Your files are untouched. I'll try again in 10 minutes.</div><div class="dontv">Error 0x80070005: upload failed.</div></div>
+    <div class="vrow"><div class="do">AionOS runs on your laptop. Your activity log never leaves it.</div><div class="dontv">We're always listening so we can serve you better.</div></div>
+  </div>
+  <h3 style="margin:32px 0 14px">Sample microcopy</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Moment</th><th>AionOS says</th></tr></thead>
+    <tbody>
+      <tr><td>Archiving a file</td><td>What is this file about? A few words will help you find it later.</td></tr>
+      <tr><td>Restore worked</td><td>Found it. "Tax form 2025.pdf" is back in Documents.</td></tr>
+      <tr><td>More than one match</td><td>I found 3 files that could be it. Which one do you want?</td></tr>
+      <tr><td>Dry run</td><td>This is what I would move. Nothing has changed yet.</td></tr>
+      <tr><td>Undo</td><td>Undone. 12 files are back where they were.</td></tr>
+      <tr><td>Error</td><td>The upload didn't finish, so I kept the file on your laptop. Nothing was removed.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="margin-top:10px">File names and numbers above are examples.</p>
+</div></section>
+
+<section id="apps"><div class="wrap">
+  <div class="head"><span class="mono">07 Applications</span><h2>The brand in use</h2></div>
+  <div class="stack">
+    <figure>
+      <div class="mock post"><div class="in">
+        <svg viewBox="0 0 280 54" aria-hidden="true"><use href="#aion"/></svg>
+        <div class="big">Day 3. AionOS can now find files you haven't opened in <em>90 days</em>.</div>
+        <div class="foot"><span>BUILDING IN PUBLIC · V0.0.1</span><span>ALWAYS ON. NEVER SHARING.</span></div>
+      </div></div>
+      <figcaption><b>LinkedIn post, 1200 × 627.</b> Logo top left, one sentence, one lime phrase.</figcaption>
+    </figure>
+    <figure>
+      <div class="mock banner"><div class="in">
+        <svg viewBox="0 0 280 54" aria-hidden="true"><use href="#aion"/></svg>
+        <div class="t">Intelligence that's always on.<small>ALWAYS ON. NEVER SHARING.</small></div>
+      </div></div>
+      <figcaption><b>LinkedIn or GitHub profile banner, 1584 × 396.</b> Keep the left third clear of text; the profile photo covers part of it.</figcaption>
+    </figure>
+    <div class="grid g2">
+      <figure>
+        <div class="mock readme">
+          <svg viewBox="0 0 280 54" aria-hidden="true"><use href="#aion"/></svg>
+          <div style="font-size:15px;color:#A1A1AA">An AI layer that takes care of your computer. Runs on your own device.</div>
+          <div class="badges"><span class="badge">version <b>0.0.1</b></span><span class="badge">license <b>MIT</b></span><span class="badge">status <b>early development</b></span></div>
+        </div>
+        <figcaption><b>GitHub README header.</b></figcaption>
+      </figure>
+      <figure>
+        <div class="panel on-dark" style="background:#1C1C1C">
+          <div class="tray">
+            <svg aria-hidden="true"><use href="#icon"/></svg>
+            <div><div class="tt">Ready to free 3.2 GB</div><div class="tb">214 files haven't been opened in 90 days. Each one is verified in your Drive before it leaves this laptop.</div>
+              <div class="ta"><span class="btn p">Review files</span><span class="btn">Not now</span></div></div>
+          </div>
+        </div>
+        <figcaption><b>Tray notification.</b> One lime button. The numbers are examples.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="tokens"><div class="wrap">
+  <div class="head"><span class="mono">08 Design tokens</span><h2>Copy and paste</h2>
+    <p class="muted">These are the variables the website will use.</p></div>
+  <div class="stack">
+    <button class="copy" id="copy-tokens" type="button">Copy tokens</button>
+<pre id="tokens-code">:root {
+  /* brand */
+  --aion-black: #0A0A0A;
+  --aion-white: #FAFAFA;
+  --aion-lime: #C6F432;
+  --aion-lime-ink: #4D6B00;
+  --aion-grey: #6B7280;
+
+  /* dark theme (default) */
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --surface-2: #1C1C1C;
+  --line: #2A2A2A;
+  --text: #FAFAFA;
+  --muted: #A1A1AA;
+  --accent: #C6F432;
+  --accent-text: #C6F432;
+  --on-accent: #0A0A0A;
+  --success: #34D399;
+  --warning: #FBBF24;
+  --danger: #F87171;
+  --info: #60A5FA;
+
+  /* type */
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --text-h1: 700 3.5rem/1.07 var(--font-display);
+  --text-h2: 600 2.25rem/1.17 var(--font-display);
+  --text-h3: 600 1.5rem/1.25 var(--font-display);
+  --text-body-l: 400 1.125rem/1.6 var(--font-body);
+  --text-body: 400 1rem/1.6 var(--font-body);
+  --text-small: 500 0.875rem/1.5 var(--font-body);
+  --text-label: 500 0.75rem/1.4 var(--font-mono);
+
+  /* shape and space */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-2: #F1F1F3;
+  --line: #E4E4E7;
+  --text: #0A0A0A;
+  --muted: #52525B;
+  --accent-text: #4D6B00;
+  --success: #047857;
+  --warning: #B45309;
+  --danger: #B91C1C;
+  --info: #1D4ED8;
+}</pre>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">AionOS brand guidelines v1.0. "Aion" alone is used by a game and a car brand; AionOS is more distinct, but run a trademark search in the software category before launch.</div></footer>
+
+<script>
+document.getElementById('copy-tokens').addEventListener('click', function () {
+  var btn = this, text = document.getElementById('tokens-code').textContent;
+  navigator.clipboard.writeText(text).then(function () {
+    btn.textContent = 'Copied';
+    setTimeout(function () { btn.textContent = 'Copy tokens'; }, 1600);
+  }).catch(function () {
+    btn.textContent = 'Select the text below and copy it';
+  });
+});
+</script>
+</body>
+</html>

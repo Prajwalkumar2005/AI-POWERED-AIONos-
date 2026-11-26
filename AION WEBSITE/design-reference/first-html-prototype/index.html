@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AionOS</title>
+<meta name="description" content="AionOS is an AI layer for your laptop. It frees memory and storage, archives forgotten files to your own Google Drive, and brings them back when you ask in plain words. Runs on your device.">
+<meta property="og:title" content="AionOS: Intelligence that's always on">
+<meta property="og:description" content="An AI layer that takes care of your computer. Runs on your device. Always on. Never sharing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="[YOUR_DOMAIN]">
+<meta property="og:image" content="[YOUR_DOMAIN]/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AionOS: Intelligence that's always on">
+<meta name="twitter:description" content="An AI layer that takes care of your computer. Runs on your device.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0A'/%3E%3Crect x='9' y='19' width='46' height='26' rx='13' fill='%23C6F432'/%3E%3Ccircle cx='42' cy='32' r='8.5' fill='%230A0A0A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: left-aligned editorial column; hero splits copy and a live "AionOS window" demo; sections stack as numbered chapters. Tokens come from the AionOS brand book (Switch direction, dark by default). */
+:root{
+  color-scheme:dark;
+  --bg:#0A0A0A; --surface:#141414; --surface-2:#1C1C1C; --line:#2A2A2A;
+  --text:#FAFAFA; --muted:#A1A1AA;
+  --accent:#C6F432; --accent-text:#C6F432; --on-accent:#0A0A0A;
+  --success:#34D399; --warning:#FBBF24; --info:#60A5FA;
+  --font-display:"Sora","Segoe UI",system-ui,sans-serif;
+  --font-body:"Manrope","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --radius-sm:8px; --radius-md:14px; --radius-pill:999px;
+  --shadow-pop:0 24px 60px rgba(0,0,0,.45);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#FAFAFA; --surface:#FFFFFF; --surface-2:#F1F1F3; --line:#E4E4E7;
+  --text:#0A0A0A; --muted:#52525B;
+  --accent-text:#4D6B00;
+  --success:#047857; --warning:#B45309; --info:#1D4ED8;
+  --shadow-pop:0 24px 60px rgba(10,10,10,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.02;font-weight:700;letter-spacing:-.03em}
+h2{font-size:clamp(28px,4.2vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+h3{font-size:19px;line-height:1.3;font-weight:600}
+p{margin:0}
+.label{font:500 12px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.hi{color:var(--accent-text)}
+.logo-svg{color:var(--text);display:block}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--font-body);text-decoration:none;border-radius:var(--radius-pill);padding:14px 22px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--text)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:#D4FA5A;border-color:#D4FA5A}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.nav .logo-svg{width:120px;height:auto}
+.nav-links{display:flex;gap:22px;margin-left:auto}
+.nav-links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.nav .btn{padding:10px 16px;font-size:14px}
+.theme-btn{width:40px;height:40px;padding:0;justify-content:center}
+@media (max-width:900px){.nav-links{display:none}.nav-actions{margin-left:auto}}
+@media (max-width:480px){.nav .gh{display:none}}
+
+/* hero */
+.hero{padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr;gap:48px}}
+.badge{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:var(--radius-pill);padding:8px 14px 8px 10px;color:var(--muted);margin-bottom:28px}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.hero .lede{font-size:clamp(17px,2vw,20px);line-height:1.6;color:var(--muted);margin-top:24px;max-width:56ch}
+.hero .lede b{color:var(--text);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero .tagline{margin-top:28px}
+
+/* demo window */
+.window{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-pop);overflow:hidden;min-width:0}
+.win-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.win-bar .logo-svg{width:84px;height:auto}
+.win-body{padding:20px;display:flex;flex-direction:column;gap:16px}
+.meter{background:var(--surface-2);border-radius:var(--radius-md);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.meter-top{display:flex;justify-content:space-between;font:500 13px/1.3 var(--font-mono);font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:var(--radius-pill);background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:64%;border-radius:inherit;background:var(--accent);animation:free 7s ease-in-out infinite}
+@keyframes free{0%,15%{width:90%}45%,85%{width:64%}100%{width:90%}}
+.msg{max-width:88%;padding:12px 14px;border-radius:16px;font-size:15px;line-height:1.5}
+.msg.user{align-self:flex-end;background:var(--accent);color:var(--on-accent);font-weight:600;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:6px}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.choice{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:500 13px/1.3 var(--font-mono);background:var(--surface)}
+.choice.sel{border-color:var(--accent-text)}
+.choice .k{margin-left:auto;color:var(--muted);font-size:11px}
+.done{display:flex;gap:10px;align-items:flex-start}
+.done svg{flex:none;width:18px;height:18px;color:var(--success);margin-top:2px}
+.demo-note{font:500 11px/1.4 var(--font-mono);letter-spacing:.04em;color:var(--muted);text-align:center;padding:0 20px 16px}
+
+/* sections */
+section.block{padding:96px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-bottom:48px}
+.sec-head p{color:var(--muted);font-size:18px;margin-top:16px;max-width:60ch}
+@media (max-width:760px){.sec-head{grid-template-columns:1fr;gap:12px}}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card p{color:var(--muted)}
+.icon{width:44px;height:44px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;color:var(--accent-text)}
+.icon svg{width:22px;height:22px}
+.chip{align-self:flex-start;font:500 11px/1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;border-radius:var(--radius-pill);padding:6px 10px;border:1px solid var(--line);color:var(--muted)}
+.chip.live{border-color:var(--accent-text);color:var(--accent-text)}
+.quote{font:500 14px/1.4 var(--font-mono);color:var(--text);background:var(--surface-2);border-radius:var(--radius-sm);padding:10px 12px}
+
+/* pains */
+.pain{border-left:3px solid var(--line);padding:4px 0 4px 20px;display:flex;flex-direction:column;gap:8px}
+.pain .n{font:500 13px/1 var(--font-mono);color:var(--accent-text)}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+@media (max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.flow{grid-template-columns:1fr}}
+.step{position:relative}
+.step .num{font:500 13px/1 var(--font-mono);color:var(--muted)}
+.flow-title{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.flow-title .line{flex:1;height:1px;background:var(--line)}
+.restore{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:760px){.restore{grid-template-columns:1fr}}
+
+/* privacy */
+.privacy{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,5vw,56px)}
+.privacy .big{font-family:var(--font-display);font-weight:700;font-size:clamp(32px,5.5vw,60px);line-height:1.05;letter-spacing:-.03em;margin-bottom:40px}
+.privacy .card{background:var(--bg)}
+
+/* roadmap */
+.road{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.road li{display:grid;grid-template-columns:110px 28px 1fr auto;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.road li:first-child{border-top:1px solid var(--line)}
+.road .ph{font:500 13px/1.6 var(--font-mono);color:var(--muted)}
+.road .st{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);margin-top:4px}
+.road .done-st{background:var(--success);border-color:var(--success)}
+.road .now-st{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
+.road h3{font-size:17px}
+.road p{color:var(--muted);font-size:15px;margin-top:2px}
+.road .chip{margin-top:2px}
+@media (max-width:640px){.road li{grid-template-columns:28px 1fr}.road .ph{grid-column:2;order:-1}.road .st{grid-row:1 / span 3;grid-column:1}.road .chip{grid-column:2}}
+
+/* founder */
+.founder{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media (max-width:860px){.founder{grid-template-columns:1fr}}
+.founder blockquote{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.3;letter-spacing:-.01em}
+.log{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);font:400 14px/1.6 var(--font-mono);overflow:hidden}
+.log div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.log div:last-child{border-bottom:0}
+.log b{color:var(--accent-text);font-weight:500}
+
+/* faq */
+.faq{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:600 18px/1.4 var(--font-display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 24px/1 var(--font-mono);color:var(--accent-text);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding:0 0 24px;max-width:68ch}
+
+/* final cta */
+.final{background:var(--accent);color:#0A0A0A;border-radius:28px;padding:clamp(32px,6vw,72px);display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+@media (max-width:860px){.final{grid-template-columns:1fr}}
+.final h2{font-size:clamp(32px,5vw,56px)}
+.final p{margin-top:16px;font-size:18px;max-width:46ch}
+.form{display:flex;flex-direction:column;gap:10px}
+.form label{font:500 12px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.form-row{display:flex;gap:8px;flex-wrap:wrap}
+.form input{flex:1 1 220px;min-width:0;font:500 16px/1 var(--font-body);padding:15px 18px;border-radius:var(--radius-pill);border:2px solid #0A0A0A;background:#FAFAFA;color:#0A0A0A}
+.form input:focus-visible{outline:3px solid #0A0A0A;outline-offset:2px}
+.form .btn-dark{background:#0A0A0A;color:#FAFAFA;border-color:#0A0A0A}
+.form .btn-dark:hover{background:#262626}
+.form .btn-dark:focus-visible{outline-color:#0A0A0A}
+.form-msg{font-size:15px;font-weight:600;min-height:1.6em}
+.final a{font-weight:700}
+
+footer{padding:56px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start}
+footer .logo-svg{width:150px;height:auto}
+.foot-links{display:flex;flex-wrap:wrap;gap:20px}
+.foot-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+.foot-links a:hover{color:var(--text)}
+.foot-meta{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:14px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bar i{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 280 54">
+      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 47 22 7l15 40M12 34h20"/><path d="M51 7v40"/><path d="M149 47V7l30 40V7"/>
+        
+      </g><mask id="osm9"><rect x="192" y="3.5" width="82" height="47" rx="9" fill="#fff"/><g fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="220" cy="27" r="12.7"/><path d="M257.9 17.45C255.4 13 243.9 12.4 243.3 19.4C242.6 26.4 257.3 25.1 257.3 32.7C257.3 41 244.5 41 242 35.3"/></g></mask><rect x="192" y="3.5" width="82" height="47" rx="9" fill="currentColor" mask="url(#osm9)"/>
+      <rect x="64" y="3.5" width="71" height="47" rx="23.5" fill="#C6F432"/>
+      <circle cx="111.5" cy="27" r="15.5" fill="#0A0A0A"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></g></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="AionOS home"><svg class="logo-svg" viewBox="0 0 280 54" role="img" aria-label="AionOS"><use href="#logo"/></svg></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn theme-btn" id="theme-toggle" type="button" aria-label="Switch to light mode"><i data-lucide="sun"></i></button>
+      <a class="btn gh" href="https://github.com/Prajwalkumar2005/ai-powered-os"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      <a class="btn btn-primary" href="#waitlist">Join waitlist</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge"><span class="dot"></span>Early development · v0.0.1 · Built in public</span>
+      <h1>Intelligence that's <span class="hi">always on.</span></h1>
+      <p class="lede">AionOS is an AI layer for your laptop. It <b>frees memory and storage</b>, moves files you've forgotten to <b>your own Google Drive</b>, and <b>brings any of them back</b> when you ask in plain words. The AI runs on your device, so your data stays with you.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#waitlist">Join the waitlist <i data-lucide="arrow-right"></i></a>
+        <a class="btn" href="https://github.com/Prajwalkumar2005/ai-powered-os"><svg aria-hidden="true"><use href="#i-github"/></svg>Follow the build on GitHub</a>
+      </div>
+      <p class="label tagline">Always on. Never sharing.</p>
+    </div>
+
+    <div>
+      <div class="window" role="img" aria-label="Concept preview of AionOS: the user asks to bring back their tax form, AionOS offers two matches and restores the chosen one, freeing disk space along the way.">
+        <div class="win-bar"><svg class="logo-svg" viewBox="0 0 280 54" aria-hidden="true"><use href="#logo"/></svg><span class="label">Local · Offline</span></div>
+        <div class="win-body">
+          <div class="meter">
+            <div class="meter-top"><span>Disk C:</span><span class="muted">164 of 256 GB used</span></div>
+            <div class="bar"><i></i></div>
+            <div class="meter-top"><span class="hi">67 GB freed</span><span class="muted">1,284 files in your Drive</span></div>
+          </div>
+          <div class="msg user">Bring back my tax form</div>
+          <div class="msg ai">I found 2 files that match. Which one?
+            <div class="choices">
+              <div class="choice sel"><i data-lucide="file-text" style="width:16px;height:16px"></i>Form16_FY2024-25.pdf<span class="k">archived Mar</span></div>
+              <div class="choice"><i data-lucide="file-text" style="width:16px;height:16px"></i>ITR-V_acknowledgement.pdf<span class="k">archived Jan</span></div>
+            </div>
+          </div>
+          <div class="msg ai done"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Done. <b>Form16_FY2024-25.pdf</b> is back in Documents. Checksum verified.</span></div>
+        </div>
+        <p class="demo-note">CONCEPT PREVIEW · EXAMPLE DATA · RESTORE ARRIVES IN PHASE 5</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="problem">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">01 · The problem</span>
+      <div><h2>Your computer needs looking after. You have better things to do.</h2></div>
+    </div>
+    <div class="grid g3">
+      <div class="pain"><span class="n">01</span><h3>Storage full, again</h3><p class="muted">The 256 GB drive fills up, and you spend a Sunday deleting things you might still need.</p></div>
+      <div class="pain"><span class="n">02</span><h3>Slow for no clear reason</h3><p class="muted">Apps you stopped using an hour ago are still holding memory in the background.</p></div>
+      <div class="pain"><span class="n">03</span><h3>"Where did I save that?"</h3><p class="muted">You know the file exists. You don't remember its name, its folder or even the year.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="features">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">02 · Features</span>
+      <div><h2>One quiet helper that takes care of five chores.</h2><p>Each feature follows rules you set, explains what it did, and can be undone.</p></div>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="icon"><i data-lucide="gauge"></i></div><h3>Resource manager</h3><p>Tracks RAM, CPU and storage for every app, learns when you use what, and suspends apps you've left idle.</p><span class="chip live">In progress</span></div>
+      <div class="card"><div class="icon"><i data-lucide="archive"></i></div><h3>Smart cold storage</h3><p>Files you haven't opened in 3 months move to a folder in your own Google Drive. Space is freed only after each upload is verified.</p><span class="chip live">In progress</span></div>
+      <div class="card"><div class="icon"><i data-lucide="message-square-text"></i></div><h3>Ask for any file</h3><p>Describe it the way you remember it. AionOS searches by meaning, using the short note you gave when the file was archived.</p><div class="quote">"Bring back my tax form"</div><span class="chip">Planned</span></div>
+      <div class="card"><div class="icon"><i data-lucide="calendar-clock"></i></div><h3>Activity memory</h3><p>A private log of which apps you used and for how long, with a short daily and weekly summary written by the local AI.</p><div class="quote">"What did I do on Tuesday?"</div><span class="chip">Planned</span></div>
+      <div class="card"><div class="icon"><i data-lucide="sparkles"></i></div><h3>Assistant</h3><p>Ask about your computer in plain words and get a straight answer about what's happening.</p><div class="quote">"Why is my laptop slow right now?"</div><span class="chip">Planned</span></div>
+      <div class="card"><div class="icon"><i data-lucide="undo-2"></i></div><h3>Undo for everything</h3><p>Every action is logged with the reason it happened. If you don't like it, one step puts things back.</p><span class="chip">Planned</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">03 · How it works</span>
+      <div><h2>Nothing leaves your laptop until it's safe somewhere else.</h2><p>The archive flow is built in this order on purpose. Deleting is always the last step, never the first.</p></div>
+    </div>
+    <div class="flow-title"><span class="label">Archive</span><span class="line"></span></div>
+    <div class="flow">
+      <div class="card step"><span class="num">STEP 1</span><div class="icon"><i data-lucide="scan-search"></i></div><h3>Scan</h3><p>Finds files you haven't opened in 90 days, only in the folders you allow.</p></div>
+      <div class="card step"><span class="num">STEP 2</span><div class="icon"><i data-lucide="pencil-line"></i></div><h3>Ask</h3><p>"What is this file about?" A few words now make the file easy to find later.</p></div>
+      <div class="card step"><span class="num">STEP 3</span><div class="icon"><i data-lucide="cloud-upload"></i></div><h3>Upload and verify</h3><p>Copies the file to your Drive and compares SHA-256 checksums of both copies.</p></div>
+      <div class="card step"><span class="num">STEP 4</span><div class="icon"><i data-lucide="hard-drive"></i></div><h3>Free space</h3><p>The local copy waits in a pending trash first. Only then is the space freed.</p></div>
+    </div>
+    <div class="flow-title" style="margin-top:40px"><span class="label">Restore</span><span class="line"></span></div>
+    <div class="restore">
+      <div class="card"><span class="num label">1</span><h3>Ask in plain words</h3><p>"The PDF from my bank last March."</p></div>
+      <div class="card"><span class="num label">2</span><h3>Confirm the match</h3><p>AionOS shows its best guesses. You pick the right one.</p></div>
+      <div class="card"><span class="num label">3</span><h3>It's back</h3><p>Downloaded to its old folder and checked against the original checksum.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="privacy">
+  <div class="wrap">
+    <div class="privacy">
+      <p class="label" style="margin-bottom:18px">04 · Privacy and safety</p>
+      <p class="big">Always on.<br><span class="hi">Never sharing.</span></p>
+      <div class="grid g2">
+        <div class="card"><div class="icon"><i data-lucide="cpu"></i></div><h3>The AI runs on your device</h3><p>A small open model runs locally through Ollama. No cloud AI, and no account with us. It works offline.</p></div>
+        <div class="card"><div class="icon"><i data-lucide="shield-check"></i></div><h3>No delete without a verified backup</h3><p>Upload, checksum, pending trash, then delete. Dry run is the default setting, so the first run changes nothing.</p></div>
+        <div class="card"><div class="icon"><i data-lucide="sliders-horizontal"></i></div><h3>You set the rules</h3><p>Choose the folders, the age limit and the schedule. AionOS never touches anything outside them.</p></div>
+        <div class="card"><div class="icon"><i data-lucide="code-xml"></i></div><h3>Open source, MIT license</h3><p>Every line is on GitHub. Google Drive access uses the <span style="font-family:var(--font-mono);font-size:14px">drive.file</span> scope, so AionOS can only see files it created.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="roadmap">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">05 · Roadmap</span>
+      <div><h2>Built one safe step at a time.</h2><p>Each phase ships with tests before the next one starts. Nothing touches real files until the safety tests pass.</p></div>
+    </div>
+    <ol class="road">
+      <li><span class="ph">Foundation</span><span class="st done-st" aria-hidden="true"></span><div><h3>Repo, docs and CI</h3><p>Product spec, architecture, automated lint and tests on every push.</p></div><span class="chip" style="color:var(--success);border-color:var(--success)">Done</span></li>
+      <li><span class="ph">Phase 1</span><span class="st now-st" aria-hidden="true"></span><div><h3>System monitor</h3><p>Reads total RAM, CPU and disk today. Per-app tracking is next.</p></div><span class="chip live">In progress</span></li>
+      <li><span class="ph">Phase 2</span><span class="st now-st" aria-hidden="true"></span><div><h3>Old-file scanner</h3><p>The engine that finds files untouched for 90 days is built and tested. Read-only, it deletes nothing.</p></div><span class="chip live">In progress</span></li>
+      <li><span class="ph">Phase 3</span><span class="st" aria-hidden="true"></span><div><h3>File notes and local database</h3><p>SQLite records for every file, with the AI-written description.</p></div><span class="chip">Next</span></li>
+      <li><span class="ph">Phase 4</span><span class="st" aria-hidden="true"></span><div><h3>Google Drive archive</h3><p>Upload, checksum verify and the pending trash.</p></div><span class="chip">Planned</span></li>
+      <li><span class="ph">Phase 5</span><span class="st" aria-hidden="true"></span><div><h3>Plain-language restore</h3><p>Semantic search over your file notes. The first build you can try.</p></div><span class="chip">Planned</span></li>
+      <li><span class="ph">Phase 6</span><span class="st" aria-hidden="true"></span><div><h3>Activity memory</h3><p>App usage log and daily summaries.</p></div><span class="chip">Planned</span></li>
+      <li><span class="ph">Phase 7</span><span class="st" aria-hidden="true"></span><div><h3>Desktop app</h3><p>A tray icon and a simple window.</p></div><span class="chip">Planned</span></li>
+      <li><span class="ph">Phase 8</span><span class="st" aria-hidden="true"></span><div><h3>Smart optimizer</h3><p>Learns your patterns and suspends idle apps.</p></div><span class="chip">Planned</span></li>
+      <li><span class="ph">Phase 9</span><span class="st" aria-hidden="true"></span><div><h3>AionOS for Linux</h3><p>A full Linux-based operating system with AionOS at its center.</p></div><span class="chip">Later</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="story">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">06 · Built in public</span><div><h2>A solo build, shared every day.</h2></div></div>
+    <div class="founder">
+      <div class="stack" style="display:flex;flex-direction:column;gap:24px">
+        <blockquote>"I want a computer that looks after itself, and never does it by sending my files to someone else."</blockquote>
+        <p class="muted" style="font-size:17px;max-width:56ch">I'm Prajwal, and I'm building AionOS on my own, one day at a time. I post every step on LinkedIn: what I built, what broke and what I learned. If this is a tool you'd use, follow along and tell me what would help you most.</p>
+        <div class="cta-row" style="margin-top:0">
+          <a class="btn" href="[YOUR_LINKEDIN_URL]"><i data-lucide="linkedin"></i>Follow on LinkedIn</a>
+          <a class="btn" href="https://github.com/Prajwalkumar2005/ai-powered-os"><svg aria-hidden="true"><use href="#i-github"/></svg>Star on GitHub</a>
+        </div>
+      </div>
+      <div class="log" aria-label="Build log">
+        <div><b>Day 1</b><span>Repo set up. First line of code reads the laptop's RAM.</span></div>
+        <div><b>Day 2</b><span>Product docs, lint, tests and a CI pipeline on every push.</span></div>
+        <div><b>Day 3</b><span>Scanner engine finds files untouched for 90 days. 3 tests passing.</span></div>
+        <div><b>Next</b><span class="muted">Per-app RAM and CPU tracking.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">07 · FAQ</span><div><h2>Questions people ask.</h2></div></div>
+    <div class="faq">
+      <details><summary>Is AionOS a real operating system?</summary><p>Not yet. Today AionOS is an AI layer that runs on top of Windows and takes care of it for you. A full Linux-based AionOS is the last phase of the roadmap.</p></details>
+      <details><summary>Does my data leave my computer?</summary><p>The AI model, your file notes and your activity log all stay on your device. The only thing that leaves is a file you've allowed AionOS to archive, and it goes to your own Google Drive, not to us.</p></details>
+      <details><summary>Will it delete my files?</summary><p>Never without a verified backup. Each file is uploaded, its checksum is compared, and the local copy sits in a pending trash before any space is freed. Dry run is the default, and every action can be undone.</p></details>
+      <details><summary>Which computers will it run on?</summary><p>Windows first, then Linux. It's designed for a normal laptop with 8 GB of RAM, so it uses small local AI models.</p></details>
+      <details><summary>Is it free?</summary><p>The code is open source under the MIT license, so you can read it, run it and change it.</p></details>
+      <details><summary>When can I try it?</summary><p>There's no release date yet. The first build you can try will be archive and restore (Phase 5). Join the waitlist and you'll hear when it's ready.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="waitlist" style="border-top:0;padding-top:24px">
+  <div class="wrap">
+    <div class="final">
+      <div>
+        <h2>Be first to switch it on.</h2>
+        <p>One email when the first build is ready to try. No newsletter, no spam.</p>
+      </div>
+      <!-- Connect the waitlist: set the form's action to your endpoint, e.g.
+           Formspree: https://formspree.io/f/[FORM_ID]   Tally or Google Forms also work.
+           Then remove the preventDefault handler in the script at the bottom. -->
+      <form class="form" id="waitlist-form" action="[FORM_ENDPOINT]" method="POST" novalidate>
+        <label for="email">Your email</label>
+        <div class="form-row">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="btn btn-dark" type="submit">Join the waitlist</button>
+        </div>
+        <p class="form-msg" id="form-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <svg class="logo-svg" viewBox="0 0 280 54" role="img" aria-label="AionOS"><use href="#logo"/></svg>
+      <span class="label">by [YOUR COMPANY]</span>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
+      <a href="https://github.com/Prajwalkumar2005/ai-powered-os">GitHub</a><a href="[YOUR_LINKEDIN_URL]">LinkedIn</a>
+    </nav>
+    <div class="foot-meta"><span>© 2026 AionOS · Open source under the MIT license</span><span>Made with care in India</span></div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+(function () {
+  if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.75 } });
+
+  // Theme: dark by default, remembered per browser when possible.
+  var root = document.documentElement, btn = document.getElementById('theme-toggle');
+  function apply(t) {
+    root.setAttribute('data-theme', t);
+    btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.innerHTML = '<i data-lucide="' + (t === 'dark' ? 'sun' : 'moon') + '"></i>';
+    if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.75 } });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('aionos-theme'); } catch (e) {}
+  apply(saved || root.getAttribute('data-theme') || 'dark');
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try { localStorage.setItem('aionos-theme', next); } catch (e) {}
+  });
+
+  // Waitlist: not connected yet. Remove this handler once [FORM_ENDPOINT] is set.
+  var form = document.getElementById('waitlist-form'), msg = document.getElementById('form-msg'), email = document.getElementById('email');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!email.value || !email.checkValidity()) {
+      msg.textContent = 'Please enter a valid email address.';
+      email.focus();
+      return;
+    }
+    msg.innerHTML = 'The waitlist isn\'t connected yet, so your email was not saved. For now, <a href="https://github.com/Prajwalkumar2005/ai-powered-os">follow the build on GitHub</a>.';
+  });
+})();
+</script>
+</body>
+</html>

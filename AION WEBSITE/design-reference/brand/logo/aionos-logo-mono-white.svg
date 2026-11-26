@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 54" width="560" height="108" role="img" aria-label="AionOS">
+  <g fill="none" stroke="#FAFAFA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 47 22 7l15 40M12 34h20"/><path d="M51 7v40"/><path d="M149 47V7l30 40V7"/>
+    
+  </g><mask id="osm2"><rect x="192" y="3.5" width="82" height="47" rx="9" fill="#fff"/><g fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="220" cy="27" r="12.7"/><path d="M257.9 17.45C255.4 13 243.9 12.4 243.3 19.4C242.6 26.4 257.3 25.1 257.3 32.7C257.3 41 244.5 41 242 35.3"/></g></mask><rect x="192" y="3.5" width="82" height="47" rx="9" fill="#FAFAFA" mask="url(#osm2)"/>
+  <rect x="64" y="3.5" width="71" height="47" rx="23.5" fill="#FAFAFA"/>
+  <circle cx="111.5" cy="27" r="15.5" fill="#0A0A0A"/>
+</svg>
