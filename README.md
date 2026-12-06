@@ -4,6 +4,7 @@
 
 **Status:** 🚧 Idea / early development (v0.0.1)
 **Started:** November 2026
+**Website:** 🌐 [aionos-three.vercel.app](https://aionos-three.vercel.app) (live)
 
 ---
 
@@ -98,10 +99,11 @@ Lowercase folders are the Python product. CAPITAL folders are documents and the 
 | `db/` | Local database files (not committed) |
 | `main.py`, `config.yaml`, `pyproject.toml`, `requirements*.txt` | Entry point and project settings |
 | `.github/` | CI: lint and tests on every push |
-| `AION-WEBSITE/` | The product website (Next.js) and its brand files. Separate from the Python code. |
+| `AION-WEBSITE/` | The product website (Next.js) and its brand files. Separate from the Python code. Live at [aionos-three.vercel.app](https://aionos-three.vercel.app) |
 | `BUILD LOG/daily progress/` | Day-by-day progress notes (`day2.txt`, `day3.txt`, ...) |
 | `BUILD LOG/linkedin posts/` | Each day's LinkedIn post and screenshots (`day 2/`, `day 3/`, ...) |
-| `FEATURE EXPANSION/` | Market study and feature ideas (kept local) |
+| `FEATURE EXPANSION/` | Market study and feature ideas |
+| `PITCH DECK/` | Prompt for building the pitch deck |
 | `PROJECT PDF/` | Generated PDF pack of the project (kept local, not committed) |
 
 ## 🚀 Getting Started
