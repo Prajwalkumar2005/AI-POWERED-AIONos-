@@ -1,0 +1,158 @@
+================================================================================
+                      AI-POWERED OS — DAY 4 PROGRESS LOG
+================================================================================
+Author     : Prajwalkumar Methe
+Repository : https://github.com/Prajwalkumar2005/ai-powered-os
+Website    : https://aionos-three.vercel.app (live)
+Status     : Day 4 Complete (8/8 Tests Passing | Clean CI Pipeline)
+Date       : 06-December-2026
+================================================================================
+
+--------------------------------------------------------------------------------
+[DAY 4 GOAL & OBJECTIVE]
+--------------------------------------------------------------------------------
+Aaj ka main objective tha AionOS ko "aankhein" dena:
+"Python se laptop ki health padhna: kitni RAM use ho rahi hai, CPU kitna busy
+hai, aur disk mein kitni jagah bachi hai."
+Day 3 ka scanner batata hai KYA saaf ho sakta hai. Day 4 ka monitor batata hai
+KAB saaf karna zaroori hai. Yeh Milestone M1 (Monitor) ka pehla step hai.
+
+
+--------------------------------------------------------------------------------
+[MERE LAPTOP KA ASLI RESULT]
+--------------------------------------------------------------------------------
+    RAM  : 14.7 GB / 15.7 GB used (93.5%)
+    CPU  : 28.9% busy, 14 cores / 20 threads
+    Disk : 434.9 GB / 463.4 GB used (93.9%), 28.5 GB free on C:\
+
+Mera khud ka laptop 93% RAM aur 94% disk par chal raha hai. Yahi woh
+"Why is my laptop slow?" problem hai jo AionOS solve karne ke liye ban raha hai.
+
+
+--------------------------------------------------------------------------------
+[PART 1: KYA KIYA, KAISE KIYA, AUR KYU KIYA?]
+--------------------------------------------------------------------------------
+
+1. Step 1: psutil Install & Check
+   - Kya kiya: `psutil` library venv mein install ki (requirements.txt se).
+   - Kaise kiya: `pip install -r requirements.txt` aur
+     `python -c "import psutil; print(psutil.__version__)"` se check kiya (7.2.2).
+   - Kyu kiya: psutil ek cross-platform library hai jo OS se RAM, CPU, disk aur
+     processes ki info nikalti hai. Windows, Linux, Mac sab par same code chalta hai.
+
+2. Step 2: Core Production Code (core/monitor.py)
+   - Kya kiya: AI-OS ka doosra permanent module `core/monitor.py` likha.
+   - Key Functions:
+     * `get_ram() -> dict`  : total, used, available, percent (bytes mein).
+     * `get_cpu() -> dict`  : CPU percent, physical cores, threads.
+     * `get_disk() -> dict` : total, used, free, percent kisi bhi drive ka.
+     * `default_disk()`     : Windows par `C:\`, Linux par `/` deta hai.
+     * `snapshot()`         : Ek hi call mein RAM + CPU + disk sab.
+   - Kyu `used = total - available` khud calculate kiya:
+     psutil ka "used" Windows aur Linux par alag matlab rakhta hai (Linux cache ko
+     count nahi karta). Khud calculate karne se har OS par same number milta hai.
+   - Kyu `cpu_percent(interval=1)`:
+     CPU % ka matlab hai "ek time window mein CPU kitna busy tha". Bina interval
+     ke pehli call hamesha 0.0 deti hai, jo bekaar hai. Isliye 1 second naapte hain.
+   - Kyu `Path.home().anchor` aur hardcoded "C:\\" nahi:
+     GitHub CI Ubuntu (Linux) par chalta hai jahan C: drive hota hi nahi.
+     `.anchor` har OS par sahi root deta hai. Day 3 ka pathlib lesson yahan kaam aaya.
+   - Kyu dict return kiya, psutil ka raw object nahi:
+     Dict ko print, SQLite mein save, aur JSON banana easy hai. Aur sirf
+     monitor.py ko psutil ke baare mein pata hai. Kal library badli toh sirf
+     ek file badalni padegi.
+
+3. Step 3: Helper Function (core/fileutils.py)
+   - Kya kiya: `format_gb(size_bytes)` function add kiya.
+   - Kyu kiya: `format_size()` MB deta hai, jo files ke liye theek hai. Par RAM
+     aur disk bahut bade hain: "16000 MB" se "15.7 GB" padhna easy hai.
+   - Formula: 1 GB = 1024**3 = 1,073,741,824 bytes (computer 2 ki power mein
+     ginta hai).
+
+4. Step 4: Practice Script (playground/day4_psutil.py)
+   - Kya kiya: Pehle psutil ka RAW output print kiya, phir hamara saaf output.
+   - Kaise kiya: `python -m playground.day4_psutil`
+   - Kyu kiya: Dono ko side-by-side dekh kar samajh aaya ki library kya deti hai
+     aur hamara module usse kya banata hai. Playground = seekhna, core/ = product.
+
+5. Step 5: Automated Testing (tests/test_monitor.py)
+   - Kya kiya: 5 naye tests likhe (RAM, CPU, disk, snapshot, format_gb).
+   - Problem: RAM aur CPU ke numbers har second badalte hain aur har laptop par
+     alag hote hain. `assert ram == 16 GB` jaisa exact test possible nahi.
+   - Solution: "Sensible" check karte hain: percent 0 se 100 ke beech,
+     used <= total, kam se kam 1 thread. Yeh mere laptop aur Ubuntu CI dono par
+     pass hota hai.
+   - Tests mein `interval=0.1` use kiya taaki tests fast rahein.
+   - Disk test mein `* 1.01` margin rakha kyunki Linux kuch disk space system ke
+     liye reserve rakhta hai, toh used + free hamesha exactly total nahi hota.
+   - Result: 8 passed in 1.19s (3 purane + 5 naye).
+
+6. Step 6: Linting, Formatting, Docs & Push
+   - `ruff check .` aur `ruff format .` chalaya. Ruff ne 8 purani files ke end
+     mein missing newline bhi theek kiya.
+   - docs/06-roadmap-and-milestones.md mein Day 2-4 ko "done" mark kiya.
+   - README mein Phase 1 aur Phase 2 ka progress likha.
+   - Market study, PDF aur pitch deck prompt bhi commit kiye.
+   - GitHub par push kiya, CI ne Ubuntu par tests chalaye.
+
+
+--------------------------------------------------------------------------------
+[PART 2: KYA-KYA USE KIYA AUR KISLIYE KIYA? (TOOLS CHEATSHEET)]
+--------------------------------------------------------------------------------
+1. `psutil.virtual_memory()` : RAM ki total, available, used, percent info.
+2. `psutil.cpu_percent()`    : CPU kitna busy hai (time window mein naap kar).
+3. `psutil.cpu_count()`      : `logical=False` = physical cores, `True` = threads.
+4. `psutil.disk_usage(path)` : Ek drive ka total, used, free, percent.
+5. `Path.home().anchor`      : System drive ka root, har OS par sahi.
+6. `1024**3`                 : Bytes ko GB mein badalne ke liye.
+7. `pytest -v`               : Har test ka naam aur PASS/FAIL dikhata hai.
+8. `ruff`                    : Linter + formatter (missing newlines bhi pakadta hai).
+9. `git diff --stat`         : Commit se pehle dekhna ki kya-kya ja raha hai.
+
+
+--------------------------------------------------------------------------------
+[PART 3: AAJ KI GALTI AUR SEEKH]
+--------------------------------------------------------------------------------
+- Galti: Pehla Day 4 commit KHAALI files ke saath push ho gaya, kyunki commit
+  command code likhne se pehle chala diya.
+- Seekh: Code pehle, commit baad mein. Commit se pehle hamesha `git status` ya
+  `git diff --stat` dekho ki asli mein kya ja raha hai.
+- Galti 2: Commit command fail hone ke baad aadha command terminal mein chala aur
+  root folder mein ek junk file ban gayi. Seekh: ek command fail ho toh aage
+  paste karne se pehle error padho.
+
+
+--------------------------------------------------------------------------------
+[PART 4: SELF-CHECK / INTERVIEW QUESTIONS & ANSWERS]
+--------------------------------------------------------------------------------
+Q1: `cpu_percent()` ko interval kyu chahiye?
+Ans: CPU % ka matlab hai "ek time window mein CPU kitna busy tha". Bina window
+     ke compare karne ke liye kuch nahi hota, isliye pehli reading 0.0 aati hai.
+
+Q2: Cores aur threads mein kya fark hai? Mere laptop par 14 aur 20 kyu?
+Ans: Cores = physical processors. Threads = jo OS ko dikhte hain. Intel ke
+     performance cores hyper-threading se 2 thread chalate hain aur efficiency
+     cores 1, isliye 14 cores OS ko 20 threads dikhte hain.
+
+Q3: Tests mein exact values kyu check nahi kiye?
+Ans: Live system data har second badalta hai aur har machine par alag hai.
+     Tests ko behaviour aur limits check karne chahiye, ek moment ki photo nahi.
+
+Q4: `C:\` hardcode kyu nahi kiya?
+Ans: CI Linux par chalta hai jahan C: drive nahi hota. `Path.home().anchor`
+     har OS par sahi root chunta hai.
+
+Q5: psutil ka raw object return karne ki jagah dict kyu?
+Ans: Dict ko save, print aur JSON banana easy hai, aur baaki app psutil par
+     depend nahi karti. Library badli toh sirf monitor.py badlegi.
+
+
+--------------------------------------------------------------------------------
+[NEXT: DAY 5]
+--------------------------------------------------------------------------------
+Per-app RAM: `psutil.process_iter()` se har running app par ghoomna aur
+"Top 10 apps jo sabse zyada RAM kha rahe hain" ki list banana (`monitor.py`).
+
+================================================================================
+End of Day 4 Log — AionOS Can Now See Its Own Health! 🚀
+================================================================================
