@@ -25,3 +25,8 @@ def find_old_files(folder: Path, days: int) -> list[Path]:
 
 def format_size(size_bytes: int) -> str:
     return f"{size_bytes / (1024 * 1024):.2f} MB"
+
+
+def format_gb(size_bytes: int) -> str:
+    """RAM aur disk jaise bade numbers ke liye: bytes ko GB mein."""
+    return f"{size_bytes / (1024**3):.1f} GB"
