@@ -7,7 +7,7 @@ import { Logo } from "@/components/brand/logo";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { nav, site } from "@/lib/site";
 import { GithubIcon } from "./icons";
-import { ThemeToggle } from "./theme-toggle";
+import { LogoThemeSwitch, ThemeToggle } from "./theme-toggle";
 import { buttonClass } from "./button-link";
 
 export function Header() {
@@ -16,9 +16,12 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="container-page flex h-[68px] items-center gap-6">
-        <Link href="/" aria-label="AionOS home" className="text-foreground">
-          <Logo className="w-[124px]" />
-        </Link>
+        <div className="relative w-[124px] shrink-0">
+          <Link href="/" aria-label="AionOS home" className="block text-foreground">
+            <Logo className="block w-full" hideSwitch />
+          </Link>
+          <LogoThemeSwitch />
+        </div>
 
         <nav aria-label="Main" className="ml-auto hidden items-center gap-6 lg:flex">
           {nav.map((item) => (

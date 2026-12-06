@@ -154,3 +154,14 @@
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
+
+/* Theme switch: a short colour fade, added by useThemeToggle() for ~400ms. */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition-property: background-color, color, border-color, fill, stroke, box-shadow, text-decoration-color !important;
+  transition-duration: 400ms !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition-delay: 0s !important;
+}

@@ -9,11 +9,14 @@ export function Logo({
   className,
   title = "AionOS",
   variant = "default",
+  hideSwitch = false,
 }: {
   className?: string;
   title?: string;
   /** "on-lime" flips the switch to black with a lime knob, for lime backgrounds. */
   variant?: "default" | "on-lime";
+  /** Leave out the lime switch, so an interactive one (LogoThemeSwitch) can sit in its place. */
+  hideSwitch?: boolean;
 }) {
   const id = useId().replace(/:/g, "");
   const maskId = `os-${id}`;
@@ -38,8 +41,12 @@ export function Logo({
         <path d="M51 7v40" />
         <path d="M149 47V7l30 40V7" />
       </g>
-      <rect x="64" y="3.5" width="71" height="47" rx="23.5" fill={pill} />
-      <circle cx="111.5" cy="27" r="15.5" fill={knob} />
+      {!hideSwitch && (
+        <>
+          <rect x="64" y="3.5" width="71" height="47" rx="23.5" fill={pill} />
+          <circle cx="111.5" cy="27" r="15.5" fill={knob} />
+        </>
+      )}
       <mask id={maskId}>
         <rect x="192" y="3.5" width="82" height="47" rx="9" fill="#fff" />
         <g

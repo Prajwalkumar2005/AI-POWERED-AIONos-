@@ -8,7 +8,7 @@ import { ScrollProgress } from "@/components/motion/scroll-effects";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
       <MotionConfig reducedMotion="user">
         <SmoothScroll />
         <ScrollProgress />
