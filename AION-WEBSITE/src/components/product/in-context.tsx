@@ -1,42 +1,37 @@
+import Image from "next/image";
 import { Logo } from "@/components/brand/logo";
 import { ZoomOnScroll } from "@/components/motion/scroll-effects";
-import { Laptop } from "./laptop";
+import studyDesk from "../../../public/images/study-desk-night.jpg";
 
 /**
- * The AionOS home screen on a drawn laptop, on a dark stage with a soft lime glow.
- * No stock photo: everything here is code. Sizes inside the screen use cqw (% of screen width).
+ * Study desk at night (AI-generated for AionOS, owned) with the AionOS home screen placed on the
+ * laptop's blank screen. The screen box is measured from the image: x 406-877, y 228-509 of 1280 x 720.
+ * Sizes inside the screen use cqw (% of screen width), so the UI scales with the photo.
  */
 export function InContextPhoto() {
   return (
-    <figure className="relative overflow-hidden rounded-[24px] border border-border bg-ink">
+    <figure className="relative overflow-hidden rounded-[24px] border border-border">
       <ZoomOnScroll>
-        <div className="relative flex items-center justify-center px-[8%] pb-[7%] pt-[8%]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(60% 55% at 50% 42%, rgba(198,244,50,0.16), transparent 70%), radial-gradient(90% 60% at 50% 100%, rgba(255,255,255,0.05), transparent 70%)",
-            }}
+        <div className="relative aspect-[16/9]">
+          <Image
+            src={studyDesk}
+            alt="A laptop on a wooden study desk at night, next to a brass lamp, a money plant and a glass of chai, showing the AionOS home screen."
+            fill
+            sizes="(max-width: 1120px) 100vw, 1120px"
+            className="object-cover"
+            placeholder="blur"
           />
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.07]"
-            style={{
-              backgroundImage: "linear-gradient(#fafafa 1px, transparent 1px), linear-gradient(90deg, #fafafa 1px, transparent 1px)",
-              backgroundSize: "44px 44px",
-              maskImage: "radial-gradient(70% 70% at 50% 45%, black, transparent)",
-            }}
-          />
-          <Laptop className="relative max-w-[760px]">
+            className="absolute overflow-hidden bg-ink text-paper"
+            style={{ left: "31.72%", top: "31.67%", width: "36.88%", height: "39.17%", containerType: "inline-size" }}
+          >
             <HomeScreen />
-          </Laptop>
+          </div>
         </div>
       </ZoomOnScroll>
       <figcaption className="label-mono absolute bottom-3 left-4 rounded bg-black/55 px-2 py-1 text-[0.62rem] text-paper/80">
-        UI: concept, example data
+        Photo: AI-generated for AionOS · UI: concept, example data
       </figcaption>
-      <span className="sr-only">A laptop showing the AionOS home screen: memory, disk and space freed, with 3.2 GB ready to free.</span>
     </figure>
   );
 }
