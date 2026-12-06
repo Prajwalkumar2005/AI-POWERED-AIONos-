@@ -1,6 +1,7 @@
-import Image from "next/image";
 import { DashboardPreview } from "@/components/product/dashboard-preview";
 import { InContextPhoto } from "@/components/product/in-context";
+import { ProblemScroller } from "@/components/product/problem-scroller";
+import { ProofTerminal } from "@/components/product/proof-terminal";
 import { buttonClass } from "@/components/site/button-link";
 import { GithubIcon, IconTile, LinkedinIcon } from "@/components/site/icons";
 import { Reveal } from "@/components/site/reveal";
@@ -12,13 +13,11 @@ import {
   buildLog,
   faqs,
   privacyPoints,
-  problems,
   restoreSteps,
   roadmap,
 } from "@/lib/content";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import personLaptop from "../../../public/images/person-laptop.jpg";
 import { WaitlistForm } from "@/components/site/waitlist-form";
 import { FeaturesBento } from "@/components/sections/features-bento";
 import { FounderAvatar } from "@/components/site/founder-avatar";
@@ -40,30 +39,7 @@ export function Problem() {
   return (
     <Block id="problem">
       <SectionHead num="01" label="The problem" lead="Computers still need babysitting." rest="Storage, memory and lost files all land on you." />
-      <div className="grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:items-center">
-        <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[20px] border border-border">
-          <Image
-            src={personLaptop}
-            alt="A young professional working on a laptop at a desk."
-            fill
-            sizes="(max-width: 768px) 100vw, 480px"
-            className="object-cover object-[62%_50%]"
-            placeholder="blur"
-          />
-          <span className="label-mono absolute bottom-3 left-3 rounded bg-black/55 px-2 py-1 text-[0.62rem] text-paper/80">
-            Photo: Mina Rad / Unsplash
-          </span>
-        </Reveal>
-        <div className="flex flex-col gap-8">
-          {problems.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.06} className="flex flex-col gap-2 border-l-[3px] border-border pl-5">
-              <span className="font-mono text-[13px] text-brand">0{i + 1}</span>
-              <h3 className="text-xl font-semibold">{p.title}</h3>
-              <p className="text-muted-foreground">{p.body}</p>
-            </Reveal>
-          ))}
-        </div>
-      </div>
+      <ProblemScroller />
     </Block>
   );
 }
@@ -96,7 +72,7 @@ export function Preview() {
       <TiltIn>
         <DashboardPreview />
       </TiltIn>
-      <p className="label-mono mt-4 text-muted-foreground">Concept design · example data · scroll sideways on small screens</p>
+      <p className="label-mono mt-4 text-muted-foreground sm:hidden">Scroll sideways to see the whole screen</p>
     </Block>
   );
 }
@@ -210,6 +186,13 @@ export function Roadmap() {
         ))}
       </ol>
       </TimelineTrack>
+      <Reveal className="mt-16">
+        <div className="mb-5 flex items-center gap-4">
+          <span className="label-mono text-muted-foreground">Proof, not promises · real terminal output</span>
+          <span className="h-px flex-1 bg-border" />
+        </div>
+        <ProofTerminal repoUrl={site.links.github} />
+      </Reveal>
     </Block>
   );
 }
