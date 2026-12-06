@@ -1,13 +1,15 @@
 "use server";
 
 import { headers } from "next/headers";
+import { addToWaitlistSheet } from "@/lib/server/sheets";
 import { getSupabaseAdmin } from "@/lib/server/supabase";
 import { sendWaitlistEmails } from "@/lib/server/email";
 import { verifyTurnstile } from "@/lib/server/turnstile";
 import { waitlistSchema, type WaitlistResult } from "@/lib/validation";
 
 /**
- * Saves a waitlist signup. Public, unauthenticated by design, so it:
+ * Saves a waitlist signup to the Google Sheet (when configured), otherwise to Supabase.
+ * Public, unauthenticated by design, so it:
  * validates on the server, drops honeypot hits, checks Turnstile (when configured),
  * stores only the email, type and source, and never reveals whether an email exists.
  */
@@ -40,6 +42,23 @@ export async function joinWaitlist(input: {
     return { status: "error", message: "We couldn't confirm you're human. Please wait for the check to finish and try again." };
   }
 
+  const normalized = email.toLowerCase();
+  const onList = "You're on the list. We'll email you once, when the first build is ready.";
+
+  // 1) Google Sheet (simple, free): used when GOOGLE_SHEET_WEBHOOK_URL is set.
+  const sheet = await addToWaitlistSheet(normalized, "website");
+  if (sheet === "already") {
+    return { status: "already", message: "You're already on the list. We'll email you once, when the first build is ready." };
+  }
+  if (sheet === "error") {
+    return { status: "error", message: "We couldn't save your email just now. Nothing was stored. Please try again in a minute." };
+  }
+  if (sheet === "added") {
+    const mailed = await sendWaitlistEmails(normalized);
+    return { status: "success", message: mailed ? "You're on the list. Check your inbox for a confirmation email." : onList };
+  }
+
+  // 2) Supabase: used when the sheet isn't set up but Supabase is.
   const supabase = getSupabaseAdmin();
   if (!supabase) {
     return {
@@ -48,9 +67,7 @@ export async function joinWaitlist(input: {
     };
   }
 
-  const { error } = await supabase
-    .from("leads")
-    .insert({ email: email.toLowerCase(), type: "waitlist", source: "website" });
+  const { error } = await supabase.from("leads").insert({ email: normalized, type: "waitlist", source: "website" });
 
   if (error) {
     // 23505 = unique violation: this email is already on the waitlist.
@@ -61,7 +78,6 @@ export async function joinWaitlist(input: {
     return { status: "error", message: "We couldn't save your email just now. Nothing was stored. Please try again in a minute." };
   }
 
-  await sendWaitlistEmails(email);
-
-  return { status: "success", message: "You're on the list. Check your inbox for a confirmation email." };
+  const mailed = await sendWaitlistEmails(normalized);
+  return { status: "success", message: mailed ? "You're on the list. Check your inbox for a confirmation email." : onList };
 }
