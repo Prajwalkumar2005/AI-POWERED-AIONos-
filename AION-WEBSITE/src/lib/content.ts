@@ -130,7 +130,8 @@ export const buildLog = [
   { day: "Day 1", text: "Repo set up. First line of code reads the laptop's RAM." },
   { day: "Day 2", text: "Product docs, lint, tests and a CI pipeline on every push." },
   { day: "Day 3", text: "Scanner engine finds files untouched for 90 days. 3 tests passing." },
-  { day: "Next", text: "Per-app RAM and CPU tracking.", muted: true },
+  { day: "Day 4", text: "System monitor reads RAM, CPU and disk. 8 tests passing." },
+  { day: "Next", text: "Per-app RAM: the top 10 apps eating memory.", muted: true },
 ] as const;
 
 export const faqs = [
