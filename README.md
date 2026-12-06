@@ -59,8 +59,8 @@ Today's operating systems wait for you to manage them. You clean storage, close 
 
 ## 🗺️ Roadmap
 
-- [ ] **Phase 1:** App-wise RAM/CPU/storage tracker (read-only)
-- [ ] **Phase 2:** Scan for old files (list only, no deletion)
+- [ ] **Phase 1:** App-wise RAM/CPU/storage tracker (read-only) — *in progress: system RAM, CPU and disk done*
+- [ ] **Phase 2:** Scan for old files (list only, no deletion) — *in progress: old-file finder done*
 - [ ] **Phase 3:** SQLite metadata + AI file descriptions
 - [ ] **Phase 4:** Google Drive upload + checksum verify + pending trash
 - [ ] **Phase 5:** Natural-language restore with semantic search
