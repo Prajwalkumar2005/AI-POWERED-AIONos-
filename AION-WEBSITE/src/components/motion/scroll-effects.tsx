@@ -96,15 +96,19 @@ export function FillLine({
   target,
   direction = "x",
   className,
+  style,
 }: {
-  target: React.RefObject<HTMLElement | null>;
+  /** What to track while scrolling. Leave out to track the line itself. */
+  target?: React.RefObject<HTMLElement | null>;
   direction?: "x" | "y";
   className?: string;
+  style?: React.CSSProperties;
 }) {
-  const { scrollYProgress } = useScroll({ target, offset: ["start 75%", "end 55%"] });
+  const own = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: target ?? own, offset: ["start 75%", "end 55%"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
   return (
-    <div aria-hidden="true" className={cn("overflow-hidden rounded-full bg-border", className)}>
+    <div ref={own} aria-hidden="true" className={cn("overflow-hidden rounded-full bg-border", className)} style={style}>
       <motion.div
         className={cn("h-full w-full rounded-full bg-lime", direction === "x" ? "origin-left" : "origin-top")}
         style={direction === "x" ? { scaleX: progress } : { scaleY: progress }}
