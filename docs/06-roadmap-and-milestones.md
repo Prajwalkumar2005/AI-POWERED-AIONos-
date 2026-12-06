@@ -18,9 +18,9 @@
 
 **Week 1: Foundation and Monitor**
 - Day 1: Environment, repo, first commit (done)
-- Day 2: Documentation (this folder), CI and lint setup
-- Day 3: Python basics for this project (files, pathlib)
-- Day 4: psutil: total RAM, CPU, disk
+- Day 2: Documentation (this folder), CI and lint setup (done)
+- Day 3: Python basics for this project (files, pathlib) (done, plus old-file finder from Day 9-10)
+- Day 4: psutil: total RAM, CPU, disk (done, `core/monitor.py`)
 - Day 5: Per-app RAM, top 10 list (`monitor.py`)
 - Day 6: Save metrics to SQLite
 - Day 7: Cleanup, README, commit
