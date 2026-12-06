@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { DashboardPreview } from "@/components/product/dashboard-preview";
 import { InContextPhoto } from "@/components/product/in-context";
 import { ProblemScroller } from "@/components/product/problem-scroller";
@@ -21,7 +22,8 @@ import { cn } from "@/lib/utils";
 import { WaitlistForm } from "@/components/site/waitlist-form";
 import { FeaturesBento } from "@/components/sections/features-bento";
 import { FounderAvatar } from "@/components/site/founder-avatar";
-import { FillText, TiltIn } from "@/components/motion/scroll-effects";
+import { FillText, TiltIn, ZoomOnScroll } from "@/components/motion/scroll-effects";
+import studentNight from "../../../public/images/student-hostel-night.jpg";
 import { StepsTrack, TimelineTrack } from "@/components/motion/tracks";
 
 function Block({ id, children, className }: { id?: string; children: React.ReactNode; className?: string }) {
@@ -39,6 +41,23 @@ export function Problem() {
   return (
     <Block id="problem">
       <SectionHead num="01" label="The problem" lead="Computers still need babysitting." rest="Storage, memory and lost files all land on you." />
+      <Reveal className="relative mb-16 overflow-hidden rounded-[24px] border border-border">
+        <ZoomOnScroll>
+          <div className="relative aspect-[4/3] sm:aspect-[21/9]">
+            <Image
+              src={studentNight}
+              alt="A tired student at a cluttered hostel desk late at night, hand on his forehead, staring at his laptop."
+              fill
+              sizes="(max-width: 1120px) 100vw, 1120px"
+              className="object-cover object-[60%_45%]"
+              placeholder="blur"
+            />
+          </div>
+        </ZoomOnScroll>
+        <span className="label-mono absolute bottom-3 left-4 rounded bg-black/55 px-2 py-1 text-[0.62rem] text-paper/80">
+          Photo: AI-generated for AionOS
+        </span>
+      </Reveal>
       <ProblemScroller />
     </Block>
   );
@@ -152,6 +171,7 @@ export function Privacy() {
 }
 
 export function Roadmap() {
+  const lastActive = roadmap.reduce((last, r, i) => (r.status === "done" || r.status === "in-progress" ? i : last), 0);
   return (
     <Block id="roadmap">
       <SectionHead
@@ -163,7 +183,7 @@ export function Roadmap() {
       />
       <TimelineTrack>
       <ol className="border-t border-border">
-        {roadmap.map((r) => (
+        {roadmap.map((r, i) => (
           <li
             key={r.phase}
             className="grid grid-cols-[28px_1fr] items-start gap-x-4 gap-y-1 border-b border-border py-5 sm:grid-cols-[110px_28px_1fr_auto]"
@@ -171,6 +191,7 @@ export function Roadmap() {
             <span className="col-start-2 font-mono text-[13px] leading-6 text-muted-foreground sm:col-start-1">{r.phase}</span>
             <span
               aria-hidden="true"
+              data-progress-end={i === lastActive ? "" : undefined}
               className={cn(
                 "relative z-10 row-span-3 row-start-1 mt-1 size-3.5 rounded-full border-2 border-border bg-background sm:row-span-1 sm:col-start-2",
                 r.status === "done" && "border-success bg-success",
@@ -180,14 +201,19 @@ export function Roadmap() {
             <div className="col-start-2 sm:col-start-3">
               <h3 className="text-[17px] font-semibold">{r.title}</h3>
               <p className="mt-0.5 text-[15px] text-muted-foreground">{r.body}</p>
+              {(r.status === "done" || r.status === "in-progress") && (
+                <a href="#proof" className="label-mono mt-2 inline-block text-[0.66rem] text-brand underline-offset-4 hover:underline">
+                  See proof ↓
+                </a>
+              )}
             </div>
             <StatusPill status={r.status} className="col-start-2 mt-1 sm:col-start-4" />
           </li>
         ))}
       </ol>
       </TimelineTrack>
-      <Reveal className="mt-16">
-        <div className="mb-5 flex items-center gap-4">
+      <Reveal className="mt-16 scroll-mt-28">
+        <div id="proof" className="mb-5 flex scroll-mt-28 items-center gap-4">
           <span className="label-mono text-muted-foreground">Proof, not promises · real terminal output</span>
           <span className="h-px flex-1 bg-border" />
         </div>
