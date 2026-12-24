@@ -8,7 +8,7 @@
 
 ---
 
-## 💡 The Idea
+## 💡 The Ideaa
 
 Today's operating systems wait for you to manage them. You clean storage, close apps, hunt for old files, and remember what you did last week.
 
