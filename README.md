@@ -118,6 +118,5 @@ Ideas, feedback, and contributions are welcome. Open an issue to start a discuss
 
 MIT License
 
----
 
 *Built to make computers work for people, not the other way around.*
