@@ -5,8 +5,7 @@
 **Status:** 🚧 Idea / early development (v0.0.1)
 **Started:** November 2026
 **Website:** 🌐 [aionos-three.vercel.app](https://aionos-three.vercel.app) (live preview of idea)
-idea thon
----
+
 
 ## 💡 The Idea
 
